@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Вход - Смешарики Маркет</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                background: linear-gradient(135deg, #f9f9f9, #e6f7ff);
+                min-height: 100vh;
+            }
+
+            /* ШАПКА */
+            header {
+                background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+                color: white;
+                padding: 1rem 0;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .header-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 24px;
+                font-weight: bold;
+                text-decoration: none;
+                color: white;
+            }
+
+            .logo i {
+                margin-right: 10px;
+            }
+
+            /* КОНТЕЙНЕР ФОРМЫ */
+            .login-container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: calc(100vh - 100px);
+                padding: 40px 20px;
+            }
+
+            .login-card {
+                background: white;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                padding: 40px;
+                width: 100%;
+                max-width: 450px;
+                text-align: center;
+            }
+
+            .login-card h2 {
+                color: #333;
+                margin-bottom: 30px;
+                font-size: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .login-card h2 i {
+                color: #ff6b6b;
+            }
+
+            /* ФОРМА */
+            .form-group {
+                margin-bottom: 20px;
+                text-align: left;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                color: #333;
+                font-weight: bold;
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 15px;
+                border: 2px solid #e0e0e0;
+                border-radius: 10px;
+                font-size: 16px;
+                transition: all 0.3s;
+                background-color: #fafafa;
+            }
+
+            .form-group input:focus {
+                border-color: #4ecdc4;
+                background-color: white;
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+            }
+
+            /* КНОПКИ */
+            .btn {
+                display: block;
+                width: 100%;
+                padding: 15px;
+                background: linear-gradient(135deg, #ff6b6b, #ff4757);
+                color: white;
+                border: none;
+                border-radius: 10px;
+                font-size: 18px;
+                font-weight: bold;
+                cursor: pointer;
+                transition:
+                    transform 0.3s,
+                    box-shadow 0.3s;
+                margin: 10px 0;
+            }
+
+            .btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            }
+
+            .btn-secondary {
+                background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            }
+
+            .btn-secondary:hover {
+                box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+            }
+
+            /* ДОПОЛНИТЕЛЬНЫЕ ССЫЛКИ */
+            .login-links {
+                margin-top: 25px;
+                padding-top: 20px;
+                border-top: 1px solid #eee;
+            }
+
+            .login-links a {
+                color: #4ecdc4;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            .login-links a:hover {
+                text-decoration: underline;
+            }
+
+            .login-links p {
+                margin: 10px 0;
+                color: #666;
+            }
+
+            /* СООБЩЕНИЯ ОБ ОШИБКАХ */
+            .error-message {
+                background-color: #fff0f0;
+                color: #ff6b6b;
+                padding: 12px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+                border-left: 4px solid #ff6b6b;
+                display: none;
+            }
+
+            .success-message {
+                background-color: #f0fff8;
+                color: #06d6a0;
+                padding: 12px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+                border-left: 4px solid #06d6a0;
+                display: none;
+            }
+
+            /* ЗАГОЛОВОК */
+            .page-title {
+                text-align: center;
+                padding: 30px 0 10px;
+                color: #333;
+            }
+
+            /* ПОДВАЛ */
+            footer {
+                background-color: #333;
+                color: white;
+                padding: 30px 0;
+                margin-top: 60px;
+            }
+
+            .footer-content {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px;
+                margin-bottom: 40px;
+            }
+
+            @media (max-width: 768px) {
+                .footer-content {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .footer-section h3 {
+                color: #ff6b6b;
+                margin-bottom: 20px;
+            }
+
+            .footer-section ul {
+                list-style: none;
+            }
+
+            .footer-section a {
+                color: #ccc;
+                text-decoration: none;
+            }
+
+            .footer-section a:hover {
+                color: #ff6b6b;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                padding-top: 20px;
+                border-top: 1px solid #444;
+                color: #aaa;
+            }
+
+            /* АДАПТИВНОСТЬ */
+            @media (max-width: 768px) {
+                .login-card {
+                    padding: 30px 20px;
+                }
+
+                .login-card h2 {
+                    font-size: 24px;
+                }
+            }
+
+            /* ИКОНКИ В ПОЛЯХ */
+            .input-with-icon {
+                position: relative;
+            }
+
+            .input-with-icon i {
+                position: absolute;
+                left: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #999;
+            }
+
+            .input-with-icon input {
+                padding-left: 45px;
+            }
+        </style>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <!-- ШАПКА -->
+        <header>
+            <div class="container">
+                <div class="header-top">
+                    <a href="/" class="logo">
+                        <i class="fas fa-store-alt"></i>
+                        Смешарики Маркет
+                    </a>
+                    <nav>
+                        <a
+                            href="/"
+                            style="
+                                color: white;
+                                text-decoration: none;
+                                font-weight: bold;
+                            "
+                        >
+                            <i class="fas fa-home"></i> На главную
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- ЗАГОЛОВОК -->
+        <div class="container">
+            <h1 class="page-title">Вход в аккаунт</h1>
+        </div>
+
+        <!-- КОНТЕЙНЕР ФОРМЫ -->
+        <div class="login-container">
+            <div class="login-card">
+                <h2><i class="fas fa-sign-in-alt"></i> Войти в систему</h2>
+
+                <!-- СООБЩЕНИЯ -->
+                <div id="error-message" class="error-message"></div>
+                <div id="success-message" class="success-message"></div>
+
+                <!-- ФОРМА ВХОДА -->
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email"
+                            ><i class="fas fa-envelope"></i> Email</label
+                        >
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Ваш email"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"
+                            ><i class="fas fa-lock"></i> Пароль</label
+                        >
+                        <div class="input-with-icon">
+                            <i class="fas fa-key"></i>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Ваш пароль"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                </form>
+
+                <!-- ДОПОЛНИТЕЛЬНЫЕ ССЫЛКИ -->
+                <div class="login-links">
+                    <p>
+                        Нет аккаунта?
+                        <a href="/register">Зарегистрироваться</a>
+                    </p>
+                    <p>
+                        Забыли пароль?
+                        <a href="/reset-password">Восстановить пароль</a>
+                    </p>
+                    <p>
+                        <a href="/"
+                            ><i class="fas fa-arrow-left"></i> Вернуться на
+                            главную</a
+                        >
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПОДВАЛ -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Магазин Смешариков</h3>
+                        <p>
+                            Лучший мерч с любимыми персонажами для детей и
+                            взрослых!
+                        </p>
+                        <div style="display: flex; gap: 15px; margin-top: 15px">
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-vk"></i
+                            ></a>
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-telegram"></i
+                            ></a>
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-instagram"></i
+                            ></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>Помощь</h3>
+                        <ul>
+                            <li><a href="/faq">Частые вопросы</a></li>
+                            <li><a href="/delivery">Доставка и оплата</a></li>
+                            <li><a href="/returns">Возврат</a></li>
+                            <li><a href="/contacts">Контакты</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>Аккаунт</h3>
+                        <ul>
+                            <li><a href="/login">Войти</a></li>
+                            <li><a href="/register">Регистрация</a></li>
+                            <li><a href="/profile">Профиль</a></li>
+                            <li><a href="/orders">Мои заказы</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Магазин Смешариков. Все права защищены.</p>
+                    <p>
+                        Это учебный проект, не является коммерческим магазином.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Обработка формы входа
+            document
+                .getElementById("loginForm")
+                .addEventListener("submit", async function (e) {
+                    e.preventDefault();
+
+                    const email = document.getElementById("email").value;
+                    const password = document.getElementById("password").value;
+
+                    // Скрываем предыдущие сообщения
+                    document.getElementById("error-message").style.display =
+                        "none";
+                    document.getElementById("success-message").style.display =
+                        "none";
+
+                    // Валидация
+                    if (!email || !password) {
+                        showError("Заполните все поля");
+                        return;
+                    }
+
+                    try {
+                        // Отправляем запрос на сервер
+                        const response = await fetch("/api/login", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({
+                                email: email,
+                                password: password,
+                            }),
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            // Успешный вход
+                            showSuccess("Вход выполнен успешно!");
+
+                            // Сохраняем токен (в реальном проекте)
+                            if (data.token) {
+                                localStorage.setItem("auth_token", data.token);
+                                localStorage.setItem("user_email", email);
+                            }
+
+                            // Перенаправляем через 2 секунды
+                            setTimeout(() => {
+                                window.location.href = "/";
+                            }, 2000);
+                        } else {
+                            // Ошибка входа
+                            showError(data.error || "Ошибка входа");
+                        }
+                    } catch (error) {
+                        console.error("Ошибка:", error);
+                        showError(
+                            "Ошибка подключения к серверу. Попробуйте позже.",
+                        );
+                    }
+                });
+
+            // Функция показа ошибки
+            function showError(message) {
+                const errorDiv = document.getElementById("error-message");
+                errorDiv.textContent = message;
+                errorDiv.style.display = "block";
+            }
+
+            // Функция показа успеха
+            function showSuccess(message) {
+                const successDiv = document.getElementById("success-message");
+                successDiv.textContent = message;
+                successDiv.style.display = "block";
+            }
+
+            // Проверка авторизации при загрузке
+            document.addEventListener("DOMContentLoaded", function () {
+                const token = localStorage.getItem("auth_token");
+                if (token) {
+                    // Если пользователь уже авторизован, перенаправляем
+                    window.location.href = "/";
+                }
+            });
+        </script>
+    </body>
+</html>

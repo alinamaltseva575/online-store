@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}Магазин Смешариков{% endblock %}</title>
+        <link rel="stylesheet" href="/static/css/style.css" />
+        <link rel="stylesheet" href="/static/css/home.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;600;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <!-- Шапка -->
+        {{ template "partials/header.html" . }}
+
+        <!-- Основной контент -->
+        <main class="main-content">{% block content %}{% endblock %}</main>
+
+        <!-- Подвал -->
+        {{ template "partials/footer.html" . }}
+
+        <script src="/static/js/main.js"></script>
+        {% block scripts %}{% endblock %}
+    </body>
+</html>

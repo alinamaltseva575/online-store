@@ -1,0 +1,1879 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Админ-панель - Смешарики</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f5f5f5;
+            }
+
+            .admin-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 20px;
+            }
+
+            /* ШАПКА АДМИНКИ */
+            .admin-header {
+                background: linear-gradient(135deg, #333, #555);
+                color: white;
+                padding: 20px;
+                border-radius: 10px;
+                margin-bottom: 30px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .admin-header h1 {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .admin-header a {
+                color: white;
+                text-decoration: none;
+                padding: 10px 20px;
+                background-color: #ff6b6b;
+                border-radius: 5px;
+                transition: background-color 0.3s;
+            }
+
+            .admin-header a:hover {
+                background-color: #ff4757;
+            }
+
+            /* КАРТОЧКИ СУЩНОСТЕЙ */
+            .entities-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 30px;
+                margin-bottom: 40px;
+            }
+
+            .entity-card {
+                background: white;
+                border-radius: 10px;
+                padding: 25px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s;
+            }
+
+            .entity-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .entity-header {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 20px;
+                padding-bottom: 15px;
+                border-bottom: 2px solid #f0f0f0;
+            }
+
+            .entity-icon {
+                width: 50px;
+                height: 50px;
+                background: linear-gradient(135deg, #4ecdc4, #44a08d);
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 24px;
+            }
+
+            .entity-icon.users {
+                background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            }
+
+            .entity-icon.categories {
+                background: linear-gradient(135deg, #ffd166, #ffb347);
+            }
+
+            .entity-icon.products {
+                background: linear-gradient(135deg, #118ab2, #06d6a0);
+            }
+
+            .entity-info h3 {
+                font-size: 20px;
+                margin-bottom: 5px;
+                color: #333;
+            }
+
+            .entity-info p {
+                color: #666;
+                font-size: 14px;
+            }
+
+            /* КНОПКИ ДЕЙСТВИЙ */
+            .entity-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                margin-top: 20px;
+            }
+
+            .action-btn {
+                padding: 10px 15px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: all 0.3s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .btn-view {
+                background-color: #4ecdc4;
+                color: white;
+            }
+
+            .btn-create {
+                background-color: #06d6a0;
+                color: white;
+            }
+
+            .btn-edit {
+                background-color: #ffd166;
+                color: #333;
+            }
+
+            .btn-delete {
+                background-color: #ff6b6b;
+                color: white;
+            }
+
+            .action-btn:hover {
+                opacity: 0.9;
+                transform: translateY(-2px);
+            }
+
+            /* ТАБЛИЦА */
+            .table-container {
+                background: white;
+                border-radius: 10px;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                margin-top: 20px;
+                overflow-x: auto;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            th {
+                background-color: #f8f9fa;
+                padding: 15px;
+                text-align: left;
+                border-bottom: 2px solid #dee2e6;
+                color: #333;
+                font-weight: bold;
+            }
+
+            td {
+                padding: 15px;
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            tr:hover {
+                background-color: #f8f9fa;
+            }
+
+            /* МОДАЛЬНЫЕ ОКНА */
+            /* ИСПРАВЛЕННЫЕ МОДАЛЬНЫЕ ОКНА */
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 1000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                overflow-y: auto; /* Добавляем скролл для всего модального окна */
+            }
+
+            .modal-content {
+                background-color: white;
+                margin: 30px auto;
+                padding: 30px;
+                border-radius: 10px;
+                width: 90%;
+                max-width: 800px; /* Увеличиваем максимальную ширину */
+                position: relative;
+                max-height: 85vh; /* Ограничиваем высоту */
+                overflow-y: auto; /* Добавляем скролл внутри окна */
+            }
+
+            /* Убираем старые стили для .close и добавляем новые */
+            .close {
+                position: absolute;
+                right: 20px;
+                top: 15px;
+                font-size: 28px;
+                cursor: pointer;
+                color: #666;
+                z-index: 1001;
+                background: white;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            }
+
+            .close:hover {
+                color: #ff6b6b;
+                background: #f5f5f5;
+            }
+
+            /* Улучшаем форму */
+            .form-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+                margin-bottom: 20px;
+            }
+
+            @media (max-width: 768px) {
+                .form-row {
+                    grid-template-columns: 1fr;
+                }
+
+                .modal-content {
+                    margin: 10px auto;
+                    padding: 20px;
+                    width: 95%;
+                }
+            }
+
+            /* Улучшаем поля ввода */
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                width: 100%;
+                padding: 12px;
+                border: 2px solid #e0e0e0;
+                border-radius: 8px;
+                font-size: 16px;
+                transition: border-color 0.3s;
+                background-color: #fafafa;
+            }
+
+            .form-group input:focus,
+            .form-group textarea:focus,
+            .form-group select:focus {
+                border-color: #4ecdc4;
+                background-color: white;
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.1);
+            }
+
+            /* Загрузка изображений */
+            .image-upload {
+                border: 2px dashed #e0e0e0;
+                border-radius: 8px;
+                padding: 30px;
+                text-align: center;
+                background-color: #fafafa;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+            .image-upload:hover {
+                border-color: #4ecdc4;
+                background-color: #f0f8f7;
+            }
+
+            .image-preview {
+                margin-top: 15px;
+                display: none;
+            }
+
+            .image-preview img {
+                max-width: 200px;
+                max-height: 200px;
+                border-radius: 8px;
+                border: 2px solid #e0e0e0;
+            }
+
+            .close {
+                position: absolute;
+                right: 20px;
+                top: 15px;
+                font-size: 28px;
+                cursor: pointer;
+                color: #666;
+            }
+
+            .close:hover {
+                color: #333;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: bold;
+                color: #333;
+            }
+
+            .btn-save {
+                background-color: #06d6a0;
+                color: white;
+                padding: 12px 30px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                font-weight: bold;
+                width: 100%;
+                margin-top: 20px;
+            }
+
+            .btn-save:hover {
+                background-color: #05c48f;
+            }
+
+            /* СТАТУС */
+            .status-active {
+                color: #06d6a0;
+                font-weight: bold;
+            }
+
+            .status-inactive {
+                color: #ff6b6b;
+                font-weight: bold;
+            }
+
+            /* АДАПТИВНОСТЬ */
+            @media (max-width: 768px) {
+                .entity-actions {
+                    grid-template-columns: 1fr;
+                }
+
+                .admin-header {
+                    flex-direction: column;
+                    gap: 15px;
+                    text-align: center;
+                }
+            }
+
+            /* СИСТЕМА УВЕДОМЛЕНИЙ */
+            .notification-container {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 9999;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                max-width: 400px;
+            }
+
+            .notification {
+                padding: 15px 20px;
+                border-radius: 8px;
+                background: white;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                animation: slideIn 0.3s ease;
+                border-left: 5px solid #4ecdc4;
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            .notification.show {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            .notification.hide {
+                animation: slideOut 0.3s ease forwards;
+            }
+
+            .notification-success {
+                border-left-color: #06d6a0;
+                background: #f0fff8;
+            }
+
+            .notification-error {
+                border-left-color: #ff6b6b;
+                background: #fff0f0;
+            }
+
+            .notification-warning {
+                border-left-color: #ffd166;
+                background: #fffcf0;
+            }
+
+            .notification-info {
+                border-left-color: #4ecdc4;
+                background: #f0f8f7;
+            }
+
+            .notification-icon {
+                font-size: 20px;
+                flex-shrink: 0;
+            }
+
+            .notification-success .notification-icon {
+                color: #06d6a0;
+            }
+
+            .notification-error .notification-icon {
+                color: #ff6b6b;
+            }
+
+            .notification-warning .notification-icon {
+                color: #ffd166;
+            }
+
+            .notification-info .notification-icon {
+                color: #4ecdc4;
+            }
+
+            .notification-content {
+                flex: 1;
+            }
+
+            .notification-title {
+                font-weight: bold;
+                margin-bottom: 5px;
+                color: #333;
+            }
+
+            .notification-message {
+                color: #666;
+                font-size: 14px;
+            }
+
+            .notification-close {
+                background: none;
+                border: none;
+                font-size: 18px;
+                cursor: pointer;
+                color: #999;
+                padding: 0;
+                width: 24px;
+                height: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+            }
+
+            .notification-close:hover {
+                background: #f0f0f0;
+                color: #333;
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        </style>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <div class="admin-container">
+            <!-- ШАПКА -->
+            <div class="admin-header">
+                <h1>
+                    <i class="fas fa-cogs"></i>
+                    Админ-панель магазина "Смешарики"
+                </h1>
+                <div>
+                    <a href="/"><i class="fas fa-home"></i> На главную</a>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКИ СУЩНОСТЕЙ -->
+            <div class="entities-grid">
+                <!-- ТОВАРЫ -->
+                <div class="entity-card">
+                    <div class="entity-header">
+                        <div class="entity-icon products">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="entity-info">
+                            <h3>Товары</h3>
+                            <p>Управление товарами магазина</p>
+                        </div>
+                    </div>
+                    <p>
+                        Добавляйте, редактируйте и удаляйте товары: футболки,
+                        игрушки, книги и т.д.
+                    </p>
+                    <div class="entity-actions">
+                        <button
+                            class="action-btn btn-view"
+                            onclick="showProducts()"
+                        >
+                            <i class="fas fa-eye"></i> Просмотреть
+                        </button>
+                        <button
+                            class="action-btn btn-create"
+                            onclick="openCreateProductModal()"
+                        >
+                            <i class="fas fa-plus"></i> Создать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- КАТЕГОРИИ -->
+                <div class="entity-card">
+                    <div class="entity-header">
+                        <div class="entity-icon categories">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <div class="entity-info">
+                            <h3>Категории</h3>
+                            <p>Управление категориями товаров</p>
+                        </div>
+                    </div>
+                    <p>Создавайте категории: Футболки, Игрушки, Книги и т.д.</p>
+                    <div class="entity-actions">
+                        <button
+                            class="action-btn btn-view"
+                            onclick="showCategories()"
+                        >
+                            <i class="fas fa-eye"></i> Просмотреть
+                        </button>
+                        <button
+                            class="action-btn btn-create"
+                            onclick="openCreateCategoryModal()"
+                        >
+                            <i class="fas fa-plus"></i> Создать
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ПОЛЬЗОВАТЕЛИ -->
+                <div class="entity-card">
+                    <div class="entity-header">
+                        <div class="entity-icon users">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="entity-info">
+                            <h3>Пользователи</h3>
+                            <p>Управление пользователями магазина</p>
+                        </div>
+                    </div>
+                    <p>Создание, редактирование и управление пользователями</p>
+                    <div class="entity-actions">
+                        <button
+                            class="action-btn btn-view"
+                            onclick="showUsers()"
+                        >
+                            <i class="fas fa-eye"></i> Просмотреть
+                        </button>
+                        <button
+                            class="action-btn btn-create"
+                            onclick="openCreateUserModal()"
+                        >
+                            <i class="fas fa-user-plus"></i> Создать
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ТАБЛИЦА ДЛЯ ОТОБРАЖЕНИЯ ДАННЫХ -->
+            <div
+                id="table-container"
+                class="table-container"
+                style="display: none"
+            >
+                <div
+                    style="
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 20px;
+                    "
+                >
+                    <h2 id="table-title"></h2>
+                    <button
+                        class="action-btn btn-create"
+                        id="add-new-btn"
+                        style="display: none"
+                    >
+                        <i class="fas fa-plus"></i> Добавить новый
+                    </button>
+                </div>
+                <div id="data-table"></div>
+            </div>
+        </div>
+
+        <!-- МОДАЛЬНОЕ ОКНО ДЛЯ СОЗДАНИЯ ТОВАРА -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('productModal')"
+                    >&times;</span
+                >
+                <h2>
+                    <i class="fas fa-tshirt"></i>
+                    <span id="productModalTitle">Создание товара</span>
+                </h2>
+                <form id="productForm" enctype="multipart/form-data">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Название товара *</label>
+                            <input
+                                type="text"
+                                id="productName"
+                                required
+                                placeholder="Футболка с Крошем"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productSlug">Slug (URL) *</label>
+                            <input
+                                type="text"
+                                id="productSlug"
+                                required
+                                placeholder="t-shirt-krosh"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDescription">Описание *</label>
+                        <textarea
+                            id="productDescription"
+                            required
+                            placeholder="Яркая футболка с веселым Крошем"
+                            rows="3"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Цена (руб) *</label>
+                            <input
+                                type="number"
+                                id="productPrice"
+                                required
+                                step="0.01"
+                                placeholder="899.99"
+                                min="0"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productCategory">Категория *</label>
+                            <select id="productCategory" required>
+                                <option value="">Выберите категорию</option>
+                                <option value="1">Футболки</option>
+                                <option value="2">Брелки</option>
+                                <option value="3">Мягкие игрушки</option>
+                                <option value="4">Раскраски</option>
+                                <option value="5">Наклейки</option>
+                                <option value="6">Книги</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productStock"
+                                >Количество на складе</label
+                            >
+                            <input
+                                type="number"
+                                id="productStock"
+                                value="0"
+                                min="0"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productStatus">Статус</label>
+                            <select id="productStatus">
+                                <option value="true">Активен</option>
+                                <option value="false">Неактивен</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- ЗАГРУЗКА ИЗОБРАЖЕНИЯ -->
+                    <div class="form-group">
+                        <label for="productImage">Изображение товара</label>
+                        <div
+                            class="image-upload"
+                            onclick="
+                                document
+                                    .getElementById('productImageFile')
+                                    .click()
+                            "
+                        >
+                            <input
+                                type="file"
+                                id="productImageFile"
+                                accept="image/*"
+                                style="display: none"
+                                onchange="handleImageUpload(this)"
+                            />
+                            <i
+                                class="fas fa-cloud-upload-alt"
+                                style="
+                                    font-size: 48px;
+                                    color: #ccc;
+                                    margin-bottom: 10px;
+                                "
+                            ></i>
+                            <p>Нажмите для загрузки изображения</p>
+                            <p style="font-size: 12px; color: #999">
+                                PNG, JPG до 5MB
+                            </p>
+                        </div>
+                        <div id="imagePreview" class="image-preview">
+                            <img id="previewImage" src="" alt="Предпросмотр" />
+                            <button
+                                type="button"
+                                onclick="removeImage()"
+                                style="margin-top: 10px; padding: 5px 10px"
+                            >
+                                <i class="fas fa-trash"></i> Удалить изображение
+                            </button>
+                        </div>
+                        <input type="hidden" id="productImageUrl" value="" />
+                    </div>
+
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save"></i>
+                        <span id="productSubmitText">Сохранить товар</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- МОДАЛЬНОЕ ОКНО ДЛЯ СОЗДАНИЯ КАТЕГОРИИ -->
+        <div id="categoryModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('categoryModal')"
+                    >&times;</span
+                >
+                <h2><i class="fas fa-folder"></i> Создание категории</h2>
+                <form id="categoryForm">
+                    <div class="form-group">
+                        <label for="categoryName">Название категории *</label>
+                        <input
+                            type="text"
+                            id="categoryName"
+                            required
+                            placeholder="Футболки"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categorySlug">Slug (URL) *</label>
+                        <input
+                            type="text"
+                            id="categorySlug"
+                            required
+                            placeholder="t-shirts"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryDescription">Описание</label>
+                        <textarea
+                            id="categoryDescription"
+                            placeholder="Футболки с персонажами Смешариков"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryParent"
+                            >Родительская категория</label
+                        >
+                        <select id="categoryParent">
+                            <option value="">Нет (основная категория)</option>
+                            <option value="1">Одежда</option>
+                            <option value="2">Аксессуары</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save"></i> Сохранить категорию
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- МОДАЛЬНОЕ ОКНО ДЛЯ СОЗДАНИЯ ПОЛЬЗОВАТЕЛЯ -->
+        <div id="userModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('userModal')"
+                    >&times;</span
+                >
+                <h2><i class="fas fa-user-plus"></i> Создание пользователя</h2>
+                <form id="userForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userEmail">Email *</label>
+                            <input
+                                type="email"
+                                id="userEmail"
+                                required
+                                placeholder="user@example.com"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userPassword">Пароль *</label>
+                            <input
+                                type="password"
+                                id="userPassword"
+                                required
+                                placeholder="Минимум 6 символов"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userFirstName">Имя</label>
+                            <input
+                                type="text"
+                                id="userFirstName"
+                                placeholder="Иван"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userLastName">Фамилия</label>
+                            <input
+                                type="text"
+                                id="userLastName"
+                                placeholder="Петров"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userPhone">Телефон</label>
+                            <input
+                                type="tel"
+                                id="userPhone"
+                                placeholder="+7 (912) 345-67-89"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userRole">Роль *</label>
+                            <select id="userRole" required>
+                                <option value="user">Пользователь</option>
+                                <option value="admin">Администратор</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save"></i> Сохранить пользователя
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- КОНТЕЙНЕР ДЛЯ УВЕДОМЛЕНИЙ -->
+        <div id="notification-container" class="notification-container"></div>
+
+        <script>
+            // ==================== СИСТЕМА УВЕДОМЛЕНИЙ ====================
+            class NotificationSystem {
+                constructor() {
+                    this.container = document.getElementById(
+                        "notification-container",
+                    );
+                    if (!this.container) {
+                        this.container = document.createElement("div");
+                        this.container.id = "notification-container";
+                        this.container.className = "notification-container";
+                        document.body.appendChild(this.container);
+                    }
+                }
+
+                show(type, title, message, duration = 5000) {
+                    const notification = document.createElement("div");
+                    notification.className = `notification notification-${type}`;
+
+                    const iconMap = {
+                        success: "fas fa-check-circle",
+                        error: "fas fa-exclamation-circle",
+                        warning: "fas fa-exclamation-triangle",
+                        info: "fas fa-info-circle",
+                    };
+
+                    notification.innerHTML = `
+                        <div class="notification-icon">
+                            <i class="${iconMap[type] || "fas fa-info-circle"}"></i>
+                        </div>
+                        <div class="notification-content">
+                            <div class="notification-title">${title}</div>
+                            <div class="notification-message">${message}</div>
+                        </div>
+                        <button class="notification-close" onclick="this.parentElement.remove()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+
+                    this.container.appendChild(notification);
+
+                    setTimeout(() => {
+                        notification.classList.add("show");
+                    }, 10);
+
+                    if (duration > 0) {
+                        setTimeout(() => {
+                            this.remove(notification);
+                        }, duration);
+                    }
+
+                    return notification;
+                }
+
+                remove(notification) {
+                    notification.classList.remove("show");
+                    notification.classList.add("hide");
+
+                    setTimeout(() => {
+                        if (notification.parentElement) {
+                            notification.remove();
+                        }
+                    }, 300);
+                }
+
+                success(message, title = "Успех") {
+                    return this.show("success", title, message);
+                }
+
+                error(message, title = "Ошибка") {
+                    return this.show("error", title, message);
+                }
+
+                warning(message, title = "Внимание") {
+                    return this.show("warning", title, message);
+                }
+
+                info(message, title = "Информация") {
+                    return this.show("info", title, message);
+                }
+            }
+
+            // ==================== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ====================
+            let currentEditId = null;
+            let currentEditType = null;
+            let currentImageFile = null;
+            const notify = new NotificationSystem();
+
+            // ==================== РАБОТА С ИЗОБРАЖЕНИЯМИ ====================
+            function handleImageUpload(input) {
+                const file = input.files[0];
+                if (!file) return;
+
+                if (!file.type.match("image.*")) {
+                    notify.error(
+                        "Пожалуйста, выберите файл изображения",
+                        "Ошибка",
+                    );
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    notify.error(
+                        "Файл слишком большой. Максимальный размер: 5MB",
+                        "Ошибка",
+                    );
+                    return;
+                }
+
+                currentImageFile = file;
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const preview = document.getElementById("imagePreview");
+                    const img = document.getElementById("previewImage");
+                    img.src = e.target.result;
+                    preview.style.display = "block";
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function removeImage() {
+                currentImageFile = null;
+                document.getElementById("productImageFile").value = "";
+                document.getElementById("imagePreview").style.display = "none";
+                document.getElementById("previewImage").src = "";
+            }
+
+            async function uploadProductImage() {
+                if (!currentImageFile) return null;
+
+                try {
+                    notify.info("Загружаем изображение...");
+
+                    const formData = new FormData();
+                    formData.append("image", currentImageFile);
+
+                    const response = await fetch("/api/admin/upload-image", {
+                        method: "POST",
+                        body: formData,
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success && data.image_url) {
+                        notify.success("Изображение успешно загружено!");
+                        return data.image_url;
+                    } else {
+                        notify.error(
+                            data.error || "Ошибка загрузки изображения",
+                        );
+                        return null;
+                    }
+                } catch (error) {
+                    notify.error(
+                        "Ошибка при загрузке изображения: " + error.message,
+                    );
+                    return null;
+                }
+            }
+
+            // ==================== ОСНОВНЫЕ ФУНКЦИИ ====================
+            async function showProducts() {
+                try {
+                    const response = await fetch("/api/admin/products");
+                    const data = await response.json();
+
+                    document.getElementById("table-title").textContent =
+                        "Список товаров";
+                    document.getElementById("add-new-btn").style.display =
+                        "block";
+                    document.getElementById("add-new-btn").onclick = () =>
+                        openCreateModal("product");
+
+                    renderProductsTable(data.products || []);
+                    document.getElementById("table-container").style.display =
+                        "block";
+                } catch (error) {
+                    notify.error("Не удалось загрузить товары", "Ошибка");
+                    console.error("Error loading products:", error);
+                }
+            }
+
+            async function showCategories() {
+                try {
+                    const response = await fetch("/api/admin/categories");
+                    const data = await response.json();
+
+                    document.getElementById("table-title").textContent =
+                        "Список категорий";
+                    document.getElementById("add-new-btn").style.display =
+                        "block";
+                    document.getElementById("add-new-btn").onclick = () =>
+                        openCreateModal("category");
+
+                    renderCategoriesTable(data.categories || []);
+                    document.getElementById("table-container").style.display =
+                        "block";
+                } catch (error) {
+                    notify.error("Не удалось загрузить категории", "Ошибка");
+                    console.error("Error loading categories:", error);
+                }
+            }
+
+            async function showUsers() {
+                try {
+                    const response = await fetch("/api/admin/users");
+                    const data = await response.json();
+
+                    document.getElementById("table-title").textContent =
+                        "Список пользователей";
+                    document.getElementById("add-new-btn").style.display =
+                        "block";
+                    document.getElementById("add-new-btn").onclick = () =>
+                        openCreateUserModal();
+
+                    renderUsersTable(data.users || []);
+                    document.getElementById("table-container").style.display =
+                        "block";
+                } catch (error) {
+                    notify.error(
+                        "Не удалось загрузить пользователей: " + error.message,
+                        "Ошибка",
+                    );
+                    console.error("Error loading users:", error);
+                }
+            }
+
+            // ==================== РЕНДЕРИНГ ТАБЛИЦ ====================
+            function renderProductsTable(products) {
+                let tableHTML = `
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Изображение</th>
+                                    <th>Название</th>
+                                    <th>Цена</th>
+                                    <th>Категория</th>
+                                    <th>На складе</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                products.forEach((product) => {
+                    const statusClass = product.is_active
+                        ? "status-active"
+                        : "status-inactive";
+                    const statusText = product.is_active
+                        ? "Активен"
+                        : "Неактивен";
+                    const image =
+                        product.image || "/static/images/placeholder.png";
+
+                    tableHTML += `
+                        <tr>
+                            <td>${product.id}</td>
+                            <td>
+                                <img src="${image}" alt="${product.name}"
+                                     style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                            </td>
+                            <td><strong>${product.name}</strong></td>
+                            <td>${product.price.toFixed(2)} ₽</td>
+                            <td>${product.category || "—"}</td>
+                            <td>${product.stock || 0} шт.</td>
+                            <td><span class="${statusClass}">${statusText}</span></td>
+                            <td>
+                                <button class="action-btn btn-edit" onclick="editProduct(${product.id})"
+                                        style="padding: 5px 10px; margin: 2px;" title="Редактировать">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn btn-delete" onclick="deleteProduct(${product.id})"
+                                        style="padding: 5px 10px; margin: 2px;" title="Удалить">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `</tbody></table></div>`;
+                document.getElementById("data-table").innerHTML = tableHTML;
+            }
+
+            function renderCategoriesTable(categories) {
+                let tableHTML = `
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Название</th>
+                                    <th>Slug</th>
+                                    <th>Описание</th>
+                                    <th>Товаров</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                categories.forEach((category) => {
+                    tableHTML += `
+                        <tr>
+                            <td>${category.id}</td>
+                            <td><strong>${category.name}</strong></td>
+                            <td>${category.slug}</td>
+                            <td>${category.description || "—"}</td>
+                            <td>${category.products_count || 0}</td>
+                            <td>
+                                <button class="action-btn btn-edit" onclick="editCategory(${category.id})"
+                                        style="padding: 5px 10px; margin: 2px;" title="Редактировать">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn btn-delete" onclick="deleteCategory(${category.id})"
+                                        style="padding: 5px 10px; margin: 2px;" title="Удалить">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `</tbody></table></div>`;
+                document.getElementById("data-table").innerHTML = tableHTML;
+            }
+
+            function renderUsersTable(users) {
+                let tableHTML = `
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Email</th>
+                                    <th>Имя</th>
+                                    <th>Роль</th>
+                                    <th>Дата регистрации</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+
+                users.forEach((user) => {
+                    const fullName =
+                        `${user.first_name || ""} ${user.last_name || ""}`.trim() ||
+                        "—";
+                    const roleBadge =
+                        user.role === "admin"
+                            ? '<span style="color: #ff6b6b; font-weight: bold;">Админ</span>'
+                            : '<span style="color: #4ecdc4;">Пользователь</span>';
+
+                    tableHTML += `
+                        <tr>
+                            <td>${user.id}</td>
+                            <td><strong>${user.email}</strong></td>
+                            <td>${fullName}</td>
+                            <td>${roleBadge}</td>
+                            <td>${formatDate(user.created_at)}</td>
+                            <td>
+                                <button class="action-btn btn-edit" onclick="editUser(${user.id})"
+                                        style="padding: 5px 10px; margin: 2px;" title="Редактировать">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn btn-delete" onclick="deleteUser(${user.id})"
+                                        style="padding: 5px 10px; margin: 2px;" title="Удалить"
+                                        ${user.role === "admin" ? "disabled" : ""}>
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `</tbody></table></div>`;
+                document.getElementById("data-table").innerHTML = tableHTML;
+            }
+
+            function formatDate(dateString) {
+                if (!dateString) return "—";
+                try {
+                    const date = new Date(dateString);
+                    return date.toLocaleDateString("ru-RU");
+                } catch (e) {
+                    return dateString;
+                }
+            }
+
+            // ==================== МОДАЛЬНЫЕ ОКНА ====================
+            function openCreateModal(type, id = null) {
+                currentEditId = id;
+                currentEditType = type;
+
+                const modalId =
+                    type === "product" ? "productModal" : "categoryModal";
+                const modal = document.getElementById(modalId);
+
+                if (id) {
+                    modal.querySelector("h2").innerHTML = `
+                        <i class="fas fa-edit"></i>
+                        Редактирование ${type === "product" ? "товара" : "категории"}
+                    `;
+                    loadDataForEdit(type, id);
+                } else {
+                    modal.querySelector("h2").innerHTML = `
+                        <i class="fas fa-plus"></i>
+                        Создание ${type === "product" ? "товара" : "категории"}
+                    `;
+                    modal.querySelector("form").reset();
+                }
+
+                modal.style.display = "block";
+            }
+
+            function openCreateUserModal(id = null) {
+                currentEditId = id;
+                currentEditType = "user";
+
+                const modal = document.getElementById("userModal");
+                const form = modal.querySelector("form");
+
+                if (id) {
+                    modal.querySelector("h2").innerHTML =
+                        '<i class="fas fa-edit"></i> Редактирование пользователя';
+                    loadUserData(id);
+                    document.getElementById("userPassword").required = false;
+                    document.getElementById("userPassword").placeholder =
+                        "Оставьте пустым, чтобы не менять пароль";
+                } else {
+                    modal.querySelector("h2").innerHTML =
+                        '<i class="fas fa-user-plus"></i> Создание пользователя';
+                    form.reset();
+                    document.getElementById("userPassword").placeholder =
+                        "Минимум 6 символов";
+                    document.getElementById("userPassword").required = true;
+                }
+
+                modal.style.display = "block";
+            }
+
+            function closeModal(modalId) {
+                document.getElementById(modalId).style.display = "none";
+                currentEditId = null;
+                currentEditType = null;
+                currentImageFile = null;
+            }
+
+            // ==================== УДАЛЕНИЕ ====================
+            async function deleteProduct(id) {
+                if (!confirm(`Вы уверены, что хотите удалить товар #${id}?`))
+                    return;
+
+                try {
+                    notify.info(
+                        `Удаляем товар #${id}...`,
+                        "Пожалуйста подождите",
+                    );
+
+                    const response = await fetch(`/api/admin/products/${id}`, {
+                        method: "DELETE",
+                        headers: { "Content-Type": "application/json" },
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.error || `Ошибка ${response.status}`,
+                        );
+                    }
+
+                    if (result.success) {
+                        notify.success(`Товар #${id} успешно удален!`, "Успех");
+                        await showProducts();
+                    } else {
+                        notify.error(
+                            result.error || "Неизвестная ошибка при удалении",
+                            "Ошибка",
+                        );
+                    }
+                } catch (error) {
+                    console.error(
+                        `❌ Ошибка при удалении товара #${id}:`,
+                        error,
+                    );
+                    notify.error(
+                        error.message || "Ошибка подключения к серверу",
+                        "Ошибка удаления",
+                    );
+                }
+            }
+
+            async function deleteUser(id) {
+                if (
+                    !confirm(
+                        `Вы уверены, что хотите удалить пользователя #${id}?`,
+                    )
+                )
+                    return;
+
+                try {
+                    notify.info(
+                        `Удаляем пользователя #${id}...`,
+                        "Пожалуйста подождите",
+                    );
+
+                    const response = await fetch(`/api/admin/users/${id}`, {
+                        method: "DELETE",
+                        headers: { "Content-Type": "application/json" },
+                    });
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.error || `Ошибка ${response.status}`,
+                        );
+                    }
+
+                    if (result.success) {
+                        notify.success(
+                            `Пользователь #${id} успешно удален!`,
+                            "Успех",
+                        );
+                        await showUsers();
+                    } else {
+                        notify.error(
+                            result.error || "Неизвестная ошибка при удалении",
+                            "Ошибка",
+                        );
+                    }
+                } catch (error) {
+                    console.error(
+                        `❌ Ошибка при удалении пользователя #${id}:`,
+                        error,
+                    );
+                    notify.error(
+                        error.message || "Ошибка подключения к серверу",
+                        "Ошибка удаления",
+                    );
+                }
+            }
+
+            async function deleteCategory(id) {
+                if (
+                    !confirm(`Вы уверены, что хотите удалить категорию #${id}?`)
+                )
+                    return;
+
+                try {
+                    notify.info(
+                        `Удаляем категорию #${id}...`,
+                        "Пожалуйста подождите",
+                    );
+
+                    const response = await fetch(
+                        `/api/admin/categories/${id}`,
+                        {
+                            method: "DELETE",
+                            headers: { "Content-Type": "application/json" },
+                        },
+                    );
+
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        throw new Error(
+                            `Ошибка ${response.status}: ${errorText}`,
+                        );
+                    }
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        notify.success(
+                            `Категория #${id} успешно удалена!`,
+                            "Успех",
+                        );
+                        await showCategories();
+                    } else {
+                        notify.error(
+                            result.error || "Неизвестная ошибка при удалении",
+                            "Ошибка",
+                        );
+                    }
+                } catch (error) {
+                    console.error(
+                        `❌ Ошибка при удалении категории #${id}:`,
+                        error,
+                    );
+                    notify.error(
+                        "Удаление категорий пока не реализовано на сервере",
+                        "Ошибка",
+                    );
+                }
+            }
+
+            // ==================== РЕДАКТИРОВАНИЕ ====================
+            function editProduct(id) {
+                openCreateModal("product", id);
+            }
+
+            function editCategory(id) {
+                openCreateModal("category", id);
+            }
+
+            function editUser(id) {
+                openCreateUserModal(id);
+            }
+
+            async function loadDataForEdit(type, id) {
+                try {
+                    let response;
+                    if (type === "product") {
+                        response = await fetch("/api/admin/products");
+                    } else {
+                        response = await fetch("/api/admin/categories");
+                    }
+
+                    const data = await response.json();
+                    let items;
+
+                    if (type === "product") {
+                        items = data.products || [];
+                    } else {
+                        items = data.categories || [];
+                    }
+
+                    const item = items.find((item) => item.id === id);
+
+                    if (item) {
+                        if (type === "product") {
+                            document.getElementById("productName").value =
+                                item.name || "";
+                            document.getElementById("productSlug").value =
+                                item.slug || "";
+                            document.getElementById(
+                                "productDescription",
+                            ).value = item.description || "";
+                            document.getElementById("productPrice").value =
+                                item.price || "";
+                            document.getElementById("productCategory").value =
+                                item.category_id || "";
+                            document.getElementById("productStock").value =
+                                item.stock || 0;
+
+                            if (item.image) {
+                                document.getElementById("previewImage").src =
+                                    item.image;
+                                document.getElementById(
+                                    "imagePreview",
+                                ).style.display = "block";
+                            }
+                        } else {
+                            document.getElementById("categoryName").value =
+                                item.name || "";
+                            document.getElementById("categorySlug").value =
+                                item.slug || "";
+                            document.getElementById(
+                                "categoryDescription",
+                            ).value = item.description || "";
+                        }
+                    }
+                } catch (error) {
+                    notify.error(
+                        "Не удалось загрузить данные для редактирования",
+                        "Ошибка",
+                    );
+                    console.error("Error loading data for edit:", error);
+                }
+            }
+
+            async function loadUserData(id) {
+                try {
+                    const response = await fetch("/api/admin/users");
+                    const data = await response.json();
+                    const users = data.users || [];
+                    const user = users.find((u) => u.id === id);
+
+                    if (user) {
+                        document.getElementById("userEmail").value = user.email;
+                        document.getElementById("userFirstName").value =
+                            user.first_name || "";
+                        document.getElementById("userLastName").value =
+                            user.last_name || "";
+                        document.getElementById("userPhone").value =
+                            user.phone || "";
+                        document.getElementById("userRole").value =
+                            user.role || "user";
+                        document.getElementById("userPassword").placeholder =
+                            "Оставьте пустым, чтобы не менять";
+                        document.getElementById("userPassword").required =
+                            false;
+                    }
+                } catch (error) {
+                    notify.error(
+                        "Не удалось загрузить данные пользователя",
+                        "Ошибка",
+                    );
+                    console.error("Error loading user data:", error);
+                }
+            }
+
+            // ==================== ФОРМЫ ====================
+            document
+                .getElementById("productForm")
+                .addEventListener("submit", async function (e) {
+                    e.preventDefault();
+
+                    notify.info(
+                        "Начинаем сохранение товара...",
+                        "Пожалуйста подождите",
+                    );
+
+                    let imageUrl = "";
+                    if (currentImageFile) {
+                        imageUrl = await uploadProductImage();
+                        if (!imageUrl && currentEditId) {
+                            const oldImageInput =
+                                document.getElementById("productImageUrl");
+                            imageUrl = oldImageInput ? oldImageInput.value : "";
+                        }
+                    } else {
+                        const oldImageInput =
+                            document.getElementById("productImageUrl");
+                        imageUrl = oldImageInput ? oldImageInput.value : "";
+                    }
+
+                    const productData = {
+                        name: document.getElementById("productName").value,
+                        slug: document.getElementById("productSlug").value,
+                        description:
+                            document.getElementById("productDescription").value,
+                        price: parseFloat(
+                            document.getElementById("productPrice").value,
+                        ),
+                        category_id: parseInt(
+                            document.getElementById("productCategory").value,
+                        ),
+                        stock:
+                            parseInt(
+                                document.getElementById("productStock").value,
+                            ) || 0,
+                        main_image_url: imageUrl || "",
+                        is_active:
+                            document.getElementById("productStatus").value ===
+                            "true",
+                    };
+
+                    if (
+                        !productData.name ||
+                        !productData.slug ||
+                        !productData.price ||
+                        !productData.category_id
+                    ) {
+                        notify.warning(
+                            "Заполните все обязательные поля",
+                            "Внимание",
+                        );
+                        return;
+                    }
+
+                    try {
+                        let response;
+                        if (currentEditId) {
+                            response = await fetch(
+                                `/api/admin/products/${currentEditId}`,
+                                {
+                                    method: "PUT",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                    },
+                                    body: JSON.stringify(productData),
+                                },
+                            );
+                        } else {
+                            response = await fetch("/api/admin/products", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify(productData),
+                            });
+                        }
+
+                        const result = await response.json();
+
+                        if (result.success) {
+                            notify.success(
+                                currentEditId
+                                    ? "Товар успешно обновлен!"
+                                    : "Товар успешно создан!",
+                                "Успех",
+                            );
+                            closeModal("productModal");
+                            await showProducts();
+                        } else {
+                            notify.error(
+                                result.error || "Ошибка при сохранении товара",
+                                "Ошибка",
+                            );
+                        }
+                    } catch (error) {
+                        notify.error(
+                            error.message || "Ошибка подключения к серверу",
+                            "Ошибка",
+                        );
+                    }
+                });
+
+            document
+                .getElementById("categoryForm")
+                .addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    notify.info(
+                        "Функция создания категорий будет доступна в следующем обновлении",
+                        "Информация",
+                    );
+                });
+
+            document
+                .getElementById("userForm")
+                .addEventListener("submit", async function (e) {
+                    e.preventDefault();
+
+                    const userData = {
+                        email: document.getElementById("userEmail").value,
+                        password: document.getElementById("userPassword").value,
+                        first_name:
+                            document.getElementById("userFirstName").value,
+                        last_name:
+                            document.getElementById("userLastName").value,
+                        phone: document.getElementById("userPhone").value,
+                        role: document.getElementById("userRole").value,
+                    };
+
+                    if (!userData.email) {
+                        notify.warning("Email обязателен", "Внимание");
+                        return;
+                    }
+
+                    if (!currentEditId && !userData.password) {
+                        notify.warning(
+                            "Пароль обязателен для нового пользователя",
+                            "Внимание",
+                        );
+                        return;
+                    }
+
+                    if (userData.password && userData.password.length < 6) {
+                        notify.warning(
+                            "Пароль должен быть не менее 6 символов",
+                            "Внимание",
+                        );
+                        return;
+                    }
+
+                    try {
+                        let response;
+                        if (currentEditId) {
+                            if (!userData.password) delete userData.password;
+                            response = await fetch(
+                                `/api/admin/users/${currentEditId}`,
+                                {
+                                    method: "PUT",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                    },
+                                    body: JSON.stringify(userData),
+                                },
+                            );
+                        } else {
+                            response = await fetch("/api/admin/users", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify(userData),
+                            });
+                        }
+
+                        const result = await response.json();
+
+                        if (result.success) {
+                            notify.success(
+                                currentEditId
+                                    ? "Пользователь успешно обновлен!"
+                                    : "Пользователь успешно создан!",
+                                "Успех",
+                            );
+                            closeModal("userModal");
+                            await showUsers();
+                        } else {
+                            notify.error(
+                                result.error ||
+                                    "Ошибка при сохранении пользователя",
+                                "Ошибка",
+                            );
+                        }
+                    } catch (error) {
+                        notify.error(
+                            error.message || "Ошибка подключения к серверу",
+                            "Ошибка",
+                        );
+                    }
+                });
+
+            // ==================== ГЛОБАЛЬНЫЕ ФУНКЦИИ ====================
+            window.openCreateProductModal = function () {
+                openCreateModal("product");
+            };
+
+            window.openCreateCategoryModal = function () {
+                openCreateModal("category");
+            };
+
+            window.openCreateUserModal = function () {
+                openCreateUserModal();
+            };
+
+            window.showProducts = showProducts;
+            window.showCategories = showCategories;
+            window.showUsers = showUsers;
+            window.closeModal = closeModal;
+            window.deleteProduct = deleteProduct;
+            window.deleteUser = deleteUser;
+            window.editProduct = editProduct;
+            window.editUser = editUser;
+            window.editCategory = editCategory;
+            window.deleteCategory = deleteCategory;
+
+            // ЗАКРЫТИЕ МОДАЛОК ПО КЛИКУ ВНЕ
+            window.onclick = function (event) {
+                const modals = document.getElementsByClassName("modal");
+                for (let modal of modals) {
+                    if (event.target === modal) {
+                        modal.style.display = "none";
+                        currentEditId = null;
+                        currentEditType = null;
+                        currentImageFile = null;
+                    }
+                }
+            };
+
+            // ИНИЦИАЛИЗАЦИЯ
+            document.addEventListener("DOMContentLoaded", function () {
+                console.log("Админ-панель загружена и готова к работе!");
+            });
+        </script>
+    </body>
+</html>

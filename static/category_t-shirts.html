@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Футболки со Смешариками | Магазин Смешариков</title>
+        <style>
+            /* СБРОС СТИЛЕЙ */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                background-color: #f9f9f9;
+                color: #333;
+            }
+
+            /* КОНТЕЙНЕР */
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            /* ШАПКА */
+            header {
+                background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+                color: white;
+                padding: 1rem 0;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .header-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 24px;
+                font-weight: bold;
+            }
+
+            .logo i {
+                margin-right: 10px;
+            }
+
+            nav ul {
+                display: flex;
+                list-style: none;
+                gap: 20px;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            nav a:hover {
+                text-decoration: underline;
+            }
+
+            /* ХЛЕБНЫЕ КРОШКИ */
+            .breadcrumbs {
+                padding: 15px 0;
+                background-color: #f0f0f0;
+                margin-bottom: 30px;
+            }
+
+            .breadcrumbs a {
+                color: #666;
+                text-decoration: none;
+            }
+
+            .breadcrumbs a:hover {
+                color: #ff6b6b;
+            }
+
+            .breadcrumbs span {
+                color: #ff6b6b;
+                font-weight: bold;
+            }
+
+            /* ЗАГОЛОВОК КАТЕГОРИИ */
+            .category-header {
+                text-align: center;
+                margin-bottom: 40px;
+                padding: 30px 0;
+                background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+                color: white;
+                border-radius: 15px;
+            }
+
+            .category-header h1 {
+                font-size: 36px;
+                margin-bottom: 15px;
+            }
+
+            .category-header p {
+                font-size: 18px;
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            /* ФИЛЬТРЫ И СОРТИРОВКА */
+            .filters-section {
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                margin-bottom: 30px;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .filters-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .filter-group {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .filter-label {
+                font-weight: bold;
+                color: #555;
+            }
+
+            select,
+            .btn-filter {
+                padding: 8px 15px;
+                border: 2px solid #e0e0e0;
+                border-radius: 5px;
+                font-size: 14px;
+                background: white;
+                cursor: pointer;
+            }
+
+            select:focus {
+                border-color: #4ecdc4;
+                outline: none;
+            }
+
+            .btn-filter {
+                background: #ff6b6b;
+                color: white;
+                border: none;
+                font-weight: bold;
+                transition: background 0.3s;
+            }
+
+            .btn-filter:hover {
+                background: #ff4757;
+            }
+
+            /* ГРИД ТОВАРОВ */
+            .products-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 30px;
+                margin-bottom: 50px;
+            }
+
+            .product-card {
+                background: white;
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transition:
+                    transform 0.3s ease,
+                    box-shadow 0.3s ease;
+            }
+
+            .product-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            }
+
+            .product-image {
+                height: 250px;
+                background-color: #f0f0f0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .product-image img {
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+
+            .product-card:hover .product-image img {
+                transform: scale(1.05);
+            }
+
+            .product-badge {
+                position: absolute;
+                top: 15px;
+                left: 15px;
+                background: #ff6b6b;
+                color: white;
+                padding: 5px 10px;
+                border-radius: 5px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+
+            .product-content {
+                padding: 20px;
+            }
+
+            .product-title {
+                font-size: 18px;
+                font-weight: bold;
+                margin-bottom: 10px;
+                height: 44px;
+                overflow: hidden;
+            }
+
+            .product-title a {
+                color: #333;
+                text-decoration: none;
+            }
+
+            .product-title a:hover {
+                color: #ff6b6b;
+            }
+
+            .product-price {
+                font-size: 22px;
+                font-weight: bold;
+                color: #ff6b6b;
+                margin-bottom: 15px;
+            }
+
+            .product-old-price {
+                font-size: 16px;
+                color: #999;
+                text-decoration: line-through;
+                margin-right: 10px;
+            }
+
+            .product-actions {
+                display: flex;
+                gap: 10px;
+            }
+
+            .btn-cart {
+                flex: 1;
+                background: #4ecdc4;
+                color: white;
+                border: none;
+                padding: 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: background 0.3s;
+            }
+
+            .btn-cart:hover {
+                background: #3db4ab;
+            }
+
+            .btn-favorite {
+                width: 40px;
+                background: #f0f0f0;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: background 0.3s;
+            }
+
+            .btn-favorite:hover {
+                background: #ffd166;
+                color: #ff6b6b;
+            }
+
+            /* ПАГИНАЦИЯ */
+            .pagination {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+                margin: 40px 0;
+            }
+
+            .pagination a,
+            .pagination span {
+                padding: 10px 15px;
+                background: white;
+                border: 1px solid #e0e0e0;
+                border-radius: 5px;
+                text-decoration: none;
+                color: #333;
+            }
+
+            .pagination a:hover {
+                background: #ff6b6b;
+                color: white;
+                border-color: #ff6b6b;
+            }
+
+            .pagination .active {
+                background: #ff6b6b;
+                color: white;
+                border-color: #ff6b6b;
+            }
+
+            /* БОКОВАЯ ПАНЕЛЬ ФИЛЬТРОВ */
+            .filters-sidebar {
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+                margin-bottom: 30px;
+            }
+
+            .filters-sidebar h3 {
+                margin-bottom: 20px;
+                color: #333;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #f0f0f0;
+            }
+
+            .filter-option {
+                margin-bottom: 15px;
+            }
+
+            .filter-option h4 {
+                margin-bottom: 10px;
+                color: #555;
+                font-size: 16px;
+            }
+
+            .filter-list {
+                list-style: none;
+            }
+
+            .filter-list li {
+                margin-bottom: 8px;
+            }
+
+            .filter-list label {
+                display: flex;
+                align-items: center;
+                cursor: pointer;
+            }
+
+            .filter-list input {
+                margin-right: 10px;
+            }
+
+            .price-range {
+                display: flex;
+                gap: 10px;
+                margin-top: 10px;
+            }
+
+            .price-range input {
+                flex: 1;
+                padding: 8px;
+                border: 2px solid #e0e0e0;
+                border-radius: 5px;
+            }
+
+            .clear-filters {
+                width: 100%;
+                background: #f0f0f0;
+                color: #333;
+                border: none;
+                padding: 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                margin-top: 15px;
+                font-weight: bold;
+            }
+
+            .clear-filters:hover {
+                background: #ff6b6b;
+                color: white;
+            }
+
+            /* ГЛАВНАЯ СЕКЦИЯ С ФИЛЬТРАМИ И ТОВАРАМИ */
+            .main-content {
+                display: grid;
+                grid-template-columns: 250px 1fr;
+                gap: 30px;
+            }
+
+            @media (max-width: 768px) {
+                .main-content {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ПОДВАЛ */
+            footer {
+                background-color: #333;
+                color: white;
+                padding: 40px 0;
+                margin-top: 60px;
+            }
+
+            .footer-content {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px;
+                margin-bottom: 40px;
+            }
+
+            @media (max-width: 768px) {
+                .footer-content {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .footer-section h3 {
+                color: #ff6b6b;
+                margin-bottom: 20px;
+            }
+
+            .footer-section ul {
+                list-style: none;
+            }
+
+            .footer-section a {
+                color: #ccc;
+                text-decoration: none;
+            }
+
+            .footer-section a:hover {
+                color: #ff6b6b;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                padding-top: 20px;
+                border-top: 1px solid #444;
+                color: #aaa;
+            }
+
+            /* ЗАГРУЗКА */
+            .loading {
+                text-align: center;
+                padding: 40px;
+                grid-column: 1 / -1;
+            }
+
+            .loading i {
+                font-size: 48px;
+                color: #4ecdc4;
+                margin-bottom: 20px;
+            }
+
+            /* ПУСТОЙ КАТАЛОГ */
+            .empty-catalog {
+                text-align: center;
+                padding: 60px 20px;
+                grid-column: 1 / -1;
+                background: white;
+                border-radius: 15px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .empty-catalog i {
+                font-size: 64px;
+                color: #ccc;
+                margin-bottom: 20px;
+            }
+
+            .empty-catalog h3 {
+                color: #666;
+                margin-bottom: 15px;
+            }
+
+            .empty-catalog p {
+                color: #888;
+                margin-bottom: 25px;
+            }
+
+            /* КНОПКА НАЗАД */
+            .back-to-top {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 50px;
+                height: 50px;
+                background: #ff6b6b;
+                color: white;
+                border: none;
+                border-radius: 50%;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+                transition: background 0.3s;
+                z-index: 1000;
+            }
+
+            .back-to-top:hover {
+                background: #ff4757;
+            }
+
+            /* КОЛ-ВО ТОВАРОВ */
+            .products-count {
+                color: #666;
+                font-size: 14px;
+                margin-left: 10px;
+            }
+        </style>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <!-- ШАПКА -->
+        <header>
+            <div class="container">
+                <div class="header-top">
+                    <div class="logo">
+                        <i class="fas fa-store-alt"></i>
+                        Смешарики Маркет
+                    </div>
+                    <nav>
+                        <ul>
+                            <li><a href="/">Главная</a></li>
+                            <li><a href="/catalog">Каталог</a></li>
+                            <li>
+                                <a href="/admin">Админка</a>
+                            </li>
+                            <li>
+                                <a href="/cart">Корзина</a>
+                            </li>
+                            <li><a href="/login">Войти</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- ЗАГОЛОВОК КАТЕГОРИИ -->
+        <div class="container">
+            <div class="breadcrumbs">
+                <div class="container"></div>
+            </div>
+            <div class="category-header">
+                <h1><i class="fas fa-tshirt"></i> Футболки со Смешариками</h1>
+                <p>
+                    Яркие и качественные футболки с вашими любимыми персонажами.
+                    Хлопок 100%, российское производство, все размеры.
+                </p>
+            </div>
+
+            <!-- ФИЛЬТРЫ И СОРТИРОВКА -->
+            <div class="filters-section">
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <span class="filter-label">Сортировка:</span>
+                        <select id="sort-by">
+                            <option value="popular">По популярности</option>
+                            <option value="price-asc">
+                                По цене (сначала дешевые)
+                            </option>
+                            <option value="price-desc">
+                                По цене (сначала дорогие)
+                            </option>
+                            <option value="new">По новизне</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span id="products-count-display" class="products-count"
+                            >Загрузка...</span
+                        >
+                    </div>
+                    <button class="btn-filter" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i> Применить фильтры
+                    </button>
+                </div>
+            </div>
+
+            <!-- ОСНОВНОЙ КОНТЕНТ -->
+            <div class="main-content">
+                <!-- БОКОВАЯ ПАНЕЛЬ ФИЛЬТРОВ -->
+                <aside class="filters-sidebar">
+                    <h3><i class="fas fa-sliders-h"></i> Фильтры</h3>
+
+                    <div class="filter-option">
+                        <h4>Персонажи</h4>
+                        <ul class="filter-list">
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="character"
+                                        value="krosh"
+                                    />
+                                    Крош
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="character"
+                                        value="nyusha"
+                                    />
+                                    Нюша
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="character"
+                                        value="barash"
+                                    />
+                                    Бараш
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="character"
+                                        value="piny"
+                                    />
+                                    Пин
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="character"
+                                        value="losyash"
+                                    />
+                                    Лосяш
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="character"
+                                        value="kopatych"
+                                    />
+                                    Копатыч
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-option">
+                        <h4>Размеры</h4>
+                        <ul class="filter-list">
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="size"
+                                        value="xs"
+                                    />
+                                    XS
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="size"
+                                        value="s"
+                                    />
+                                    S
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="size"
+                                        value="m"
+                                    />
+                                    M
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="size"
+                                        value="l"
+                                    />
+                                    L
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="size"
+                                        value="xl"
+                                    />
+                                    XL
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="size"
+                                        value="xxl"
+                                    />
+                                    XXL
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="filter-option">
+                        <h4>Цена</h4>
+                        <div class="price-range">
+                            <input
+                                type="number"
+                                id="price-min"
+                                placeholder="От"
+                                min="0"
+                            />
+                            <input
+                                type="number"
+                                id="price-max"
+                                placeholder="До"
+                                min="0"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="filter-option">
+                        <h4>Цвет</h4>
+                        <ul class="filter-list">
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="color"
+                                        value="white"
+                                    />
+                                    Белый
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="color"
+                                        value="black"
+                                    />
+                                    Черный
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="color"
+                                        value="red"
+                                    />
+                                    Красный
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="color"
+                                        value="blue"
+                                    />
+                                    Синий
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="color"
+                                        value="yellow"
+                                    />
+                                    Желтый
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="color"
+                                        value="green"
+                                    />
+                                    Зеленый
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button class="clear-filters" onclick="clearFilters()">
+                        <i class="fas fa-times"></i> Сбросить фильтры
+                    </button>
+                </aside>
+
+                <!-- ГРИД ТОВАРОВ -->
+                <section>
+                    <div class="products-grid" id="products-container">
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Загрузка футболок...</p>
+                        </div>
+                    </div>
+
+                    <!-- ПАГИНАЦИЯ -->
+                    <div
+                        class="pagination"
+                        id="pagination"
+                        style="display: none"
+                    >
+                        <a href="#" class="prev"
+                            ><i class="fas fa-chevron-left"></i> Назад</a
+                        >
+                        <a href="#" class="page active">1</a>
+                        <a href="#" class="page">2</a>
+                        <a href="#" class="page">3</a>
+                        <span>...</span>
+                        <a href="#" class="page">10</a>
+                        <a href="#" class="next"
+                            >Далее <i class="fas fa-chevron-right"></i
+                        ></a>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- КНОПКА НАВЕРХ -->
+        <button class="back-to-top" onclick="scrollToTop()">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+
+        <!-- ПОДВАЛ -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Магазин Смешариков</h3>
+                        <p>
+                            Лучший мерч с любимыми персонажами для детей и
+                            взрослых!
+                        </p>
+                        <div style="display: flex; gap: 15px; margin-top: 15px">
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-vk"></i
+                            ></a>
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-telegram"></i
+                            ></a>
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-instagram"></i
+                            ></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>Категории</h3>
+                        <ul>
+                            <li><a href="/category/t-shirts">Футболки</a></li>
+                            <li>
+                                <a href="/category/plush-toys"
+                                    >Мягкие игрушки</a
+                                >
+                            </li>
+                            <li><a href="/category/keychains">Брелки</a></li>
+                            <li><a href="/category/books">Книги</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>Помощь</h3>
+                        <ul>
+                            <li><a href="/faq">Частые вопросы</a></li>
+                            <li><a href="/delivery">Доставка и оплата</a></li>
+                            <li><a href="/returns">Возврат</a></li>
+                            <li><a href="/contacts">Контакты</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Магазин Смешариков. Все права защищены.</p>
+                    <p>
+                        Это учебный проект, не является коммерческим магазином.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // ПЕРЕМЕННЫЕ
+            let currentPage = 1;
+            let totalProducts = 0;
+            let productsPerPage = 12;
+
+            // ЗАГРУЗКА ТОВАРОВ
+            async function loadTShirts() {
+                try {
+                    const container =
+                        document.getElementById("products-container");
+                    container.innerHTML = `
+                        <div class="loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Загрузка футболок...</p>
+                        </div>
+                    `;
+
+                    // Получаем все товары
+                    const response = await fetch("/api/products");
+                    const data = await response.json();
+
+                    if (!data.products || data.products.length === 0) {
+                        showEmptyCatalog();
+                        return;
+                    }
+
+                    // Фильтруем только футболки (category_id = 1)
+                    const tShirts = data.products.filter(
+                        (product) =>
+                            product.category_id === 1 ||
+                            product.category === "Футболки" ||
+                            product.name.toLowerCase().includes("футболка"),
+                    );
+
+                    totalProducts = tShirts.length;
+
+                    if (tShirts.length === 0) {
+                        showEmptyCatalog();
+                        return;
+                    }
+
+                    // Обновляем счетчик товаров
+                    updateProductsCount(tShirts.length);
+
+                    // Показываем товары
+                    displayProducts(tShirts);
+
+                    // Показываем пагинацию если нужно
+                    if (tShirts.length > productsPerPage) {
+                        showPagination(tShirts.length);
+                    }
+                } catch (error) {
+                    console.error("Ошибка загрузки товаров:", error);
+                    document.getElementById("products-container").innerHTML = `
+                        <div class="empty-catalog">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Ошибка загрузки товаров</h3>
+                            <p>Попробуйте обновить страницу</p>
+                            <button class="btn-filter" onclick="loadTShirts()">
+                                <i class="fas fa-redo"></i> Повторить попытку
+                            </button>
+                        </div>
+                    `;
+                }
+            }
+
+            // ОТОБРАЖЕНИЕ ТОВАРОВ
+            function displayProducts(products) {
+                const container = document.getElementById("products-container");
+
+                const productsHTML = products
+                    .map(
+                        (product) => `
+                    <div class="product-card">
+                        <div class="product-image">
+                            ${
+                                product.image
+                                    ? `<img src="${product.image}" alt="${product.name}" loading="lazy">`
+                                    : `<i class="fas fa-tshirt" style="font-size: 80px; color: #ccc;"></i>`
+                            }
+                            ${product.stock === 0 ? '<div class="product-badge">Нет в наличии</div>' : ""}
+                            ${product.stock < 10 && product.stock > 0 ? '<div class="product-badge">Мало</div>' : ""}
+                        </div>
+                        <div class="product-content">
+                            <div class="product-title">
+                                <a href="/product/${product.id}" title="${product.name}">
+                                    ${product.name}
+                                </a>
+                            </div>
+                            <div class="product-price">
+                                ${product.price.toFixed(2)} ₽
+                            </div>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">
+                                <i class="fas fa-tag"></i> ${product.category || "Футболка"}
+                            </p>
+                            <div class="product-actions">
+                                <button class="btn-cart" onclick="addToCart(${product.id})"
+                                        ${product.stock === 0 ? 'disabled style="opacity: 0.5;"' : ""}>
+                                    <i class="fas fa-cart-plus"></i> В корзину
+                                </button>
+                                <button class="btn-favorite" onclick="toggleFavorite(${product.id})">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                    )
+                    .join("");
+
+                container.innerHTML = productsHTML;
+            }
+
+            // ПОКАЗАТЬ ПУСТОЙ КАТАЛОГ
+            function showEmptyCatalog() {
+                document.getElementById("products-container").innerHTML = `
+                    <div class="empty-catalog">
+                        <i class="fas fa-tshirt"></i>
+                        <h3>Футболки скоро появятся</h3>
+                        <p>В этой категории пока нет товаров</p>
+                        <a href="/catalog" class="btn-filter">
+                            <i class="fas fa-arrow-left"></i> Вернуться в каталог
+                        </a>
+                    </div>
+                `;
+                document.getElementById("pagination").style.display = "none";
+                updateProductsCount(0);
+            }
+
+            // ОБНОВИТЬ СЧЕТЧИК ТОВАРОВ
+            function updateProductsCount(count) {
+                const countElement = document.getElementById(
+                    "products-count-display",
+                );
+                const word = getPluralForm(count, [
+                    "товар",
+                    "товара",
+                    "товаров",
+                ]);
+                countElement.textContent = `${count} ${word}`;
+            }
+
+            // ПЛЮРАЛИЗАЦИЯ
+            function getPluralForm(number, words) {
+                const cases = [2, 0, 1, 1, 1, 2];
+                return words[
+                    number % 100 > 4 && number % 100 < 20
+                        ? 2
+                        : cases[number % 10 < 5 ? number % 10 : 5]
+                ];
+            }
+
+            // ПОКАЗАТЬ ПАГИНАЦИЮ
+            function showPagination(totalItems) {
+                const pagination = document.getElementById("pagination");
+                const totalPages = Math.ceil(totalItems / productsPerPage);
+
+                if (totalPages <= 1) {
+                    pagination.style.display = "none";
+                    return;
+                }
+
+                pagination.style.display = "flex";
+            }
+
+            // ПРИМЕНИТЬ ФИЛЬТРЫ
+            function applyFilters() {
+                alert(
+                    "Фильтры применены! В реальном проекте здесь была бы фильтрация на сервере",
+                );
+                loadTShirts();
+            }
+
+            // СБРОСИТЬ ФИЛЬТРЫ
+            function clearFilters() {
+                // Сброс чекбоксов
+                document
+                    .querySelectorAll('input[type="checkbox"]')
+                    .forEach((checkbox) => {
+                        checkbox.checked = false;
+                    });
+
+                // Сброс цен
+                document.getElementById("price-min").value = "";
+                document.getElementById("price-max").value = "";
+
+                // Сброс сортировки
+                document.getElementById("sort-by").value = "popular";
+
+                // Загружаем заново
+                loadTShirts();
+            }
+
+            // ДОБАВИТЬ В КОРЗИНУ
+            function addToCart(productId) {
+                // Здесь будет API запрос
+                alert(`Футболка #${productId} добавлена в корзину!`);
+
+                // Обновляем счетчик корзины
+                const cartCount = document.getElementById("cart-count");
+                let count = parseInt(cartCount.textContent) || 0;
+                cartCount.textContent = count + 1;
+            }
+
+            // ИЗБРАННОЕ
+            function toggleFavorite(productId) {
+                alert(`Товар #${productId} добавлен в избранное!`);
+                // Здесь будет логика добавления в избранное
+            }
+
+            // ПРОКРУТКА НАВЕРХ
+            function scrollToTop() {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            // ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+            document.addEventListener("DOMContentLoaded", function () {
+                loadTShirts();
+
+                // Показываем кнопку "наверх" при скролле
+                window.addEventListener("scroll", function () {
+                    const button = document.querySelector(".back-to-top");
+                    if (window.scrollY > 300) {
+                        button.style.display = "flex";
+                    } else {
+                        button.style.display = "none";
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>

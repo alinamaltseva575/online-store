@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Магазин Смешариков</title>
+        <style>
+            /* СБРОС СТИЛЕЙ */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                background-color: #f9f9f9;
+            }
+
+            /* КОНТЕЙНЕР */
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            /* ШАПКА */
+            header {
+                background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+                color: white;
+                padding: 1rem 0;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .header-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 24px;
+                font-weight: bold;
+            }
+
+            .logo i {
+                margin-right: 10px;
+            }
+
+            nav ul {
+                display: flex;
+                list-style: none;
+                gap: 20px;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            nav a:hover {
+                text-decoration: underline;
+            }
+
+            /* БАННЕР */
+            .banner {
+                background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+                color: white;
+                padding: 60px 0;
+                text-align: center;
+                margin-bottom: 40px;
+            }
+
+            .banner h1 {
+                font-size: 48px;
+                margin-bottom: 20px;
+            }
+
+            .banner p {
+                font-size: 20px;
+                margin-bottom: 30px;
+            }
+
+            /* КНОПКИ */
+            .btn {
+                display: inline-block;
+                padding: 12px 24px;
+                background-color: white;
+                color: #ff6b6b;
+                text-decoration: none;
+                border-radius: 25px;
+                font-weight: bold;
+                font-size: 18px;
+                transition: transform 0.3s ease;
+            }
+
+            .btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            /* ТРИ КОНТЕЙНЕРА */
+            .features {
+                padding: 40px 0;
+            }
+
+            .features-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+                margin-top: 40px;
+            }
+
+            @media (max-width: 768px) {
+                .features-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .feature-card {
+                background: white;
+                padding: 30px;
+                border-radius: 15px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                text-align: center;
+                transition: transform 0.3s ease;
+            }
+
+            .feature-card:hover {
+                transform: translateY(-10px);
+            }
+
+            .feature-icon {
+                font-size: 48px;
+                color: #ff6b6b;
+                margin-bottom: 20px;
+            }
+
+            .feature-title {
+                font-size: 24px;
+                margin-bottom: 15px;
+                color: #333;
+            }
+
+            .feature-text {
+                color: #666;
+                margin-bottom: 20px;
+            }
+
+            .category-list {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin: 20px 0;
+            }
+
+            .category-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px;
+                background-color: #f0f0f0;
+                border-radius: 10px;
+                text-decoration: none;
+                color: #333;
+            }
+
+            .category-item:hover {
+                background-color: #ff6b6b;
+                color: white;
+            }
+
+            .cart-preview {
+                background-color: #f0f0f0;
+                border-radius: 10px;
+                padding: 20px;
+                margin: 20px 0;
+                min-height: 100px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* ПОДВАЛ */
+            footer {
+                background-color: #333;
+                color: white;
+                padding: 40px 0;
+                margin-top: 60px;
+            }
+
+            .footer-content {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px;
+                margin-bottom: 40px;
+            }
+
+            @media (max-width: 768px) {
+                .footer-content {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .footer-section h3 {
+                color: #ff6b6b;
+                margin-bottom: 20px;
+            }
+
+            .footer-section ul {
+                list-style: none;
+            }
+
+            .footer-section a {
+                color: #ccc;
+                text-decoration: none;
+            }
+
+            .footer-section a:hover {
+                color: #ff6b6b;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                padding-top: 20px;
+                border-top: 1px solid #444;
+                color: #aaa;
+            }
+        </style>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <!-- ШАПКА -->
+        <header>
+            <div class="container">
+                <div class="header-top">
+                    <div class="logo">
+                        <i class="fas fa-store-alt"></i>
+                        Смешарики Маркет
+                    </div>
+                    <nav>
+                        <ul>
+                            <li><a href="/">Главная</a></li>
+                            <li><a href="/catalog">Каталог</a></li>
+                            <li><a href="/admin">Админка</a</li>
+                            <li><a href="/cart">Корзина</a></li>
+                            <li><a href="/login">Войти</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- БАННЕР -->
+        <section
+            class="banner"
+            style="
+                background:
+                    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                    url(&quot;/static/images/smeshariki-banner.jpg&quot;);
+                background-size: cover;
+                background-position: center;
+            "
+        >
+            <div class="container">
+                <h1>Добро пожаловать в мир Смешариков!</h1>
+                <p>
+                    Официальный мерч с любимыми персонажами для настоящих
+                    фанатов
+                </p>
+                <a href="/catalog" class="btn">Смотреть каталог</a>
+            </div>
+        </section>
+
+        <!-- ТРИ КОНТЕЙНЕРА -->
+        <section class="features">
+            <div class="container">
+                <div class="features-grid">
+                    <!-- ЛИЧНЫЙ КАБИНЕТ -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3 class="feature-title">Личный кабинет</h3>
+                        <p class="feature-text">
+                            Управляйте заказами, отслеживайте доставку и
+                            сохраняйте избранное
+                        </p>
+                        <div class="feature-actions">
+                            <a
+                                href="/login"
+                                class="btn"
+                                style="
+                                    background-color: #4ecdc4;
+                                    color: white;
+                                    margin: 5px;
+                                "
+                                >Войти</a
+                            >
+                            <a
+                                href="/register"
+                                class="btn"
+                                style="
+                                    background-color: #ff6b6b;
+                                    color: white;
+                                    margin: 5px;
+                                "
+                                >Зарегистрироваться</a
+                            >
+                        </div>
+                    </div>
+
+                    <!-- КАТЕГОРИИ ТОВАРОВ -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-th-large"></i>
+                        </div>
+                        <h3 class="feature-title">Категории товаров</h3>
+                        <p class="feature-text">
+                            Огромный выбор товаров с вашими любимыми персонажами
+                        </p>
+                        <div class="category-list">
+                            <a href="/category/t-shirts" class="category-item">
+                                <i class="fas fa-tshirt"></i> Футболки
+                            </a>
+                            <a
+                                href="/category/plush-toys"
+                                class="category-item"
+                            >
+                                <i class="fas fa-paw"></i> Мягкие игрушки
+                            </a>
+                            <a href="/category/keychains" class="category-item">
+                                <i class="fas fa-key"></i> Брелки
+                            </a>
+                            <a href="/category/books" class="category-item">
+                                <i class="fas fa-book"></i> Книги
+                            </a>
+                        </div>
+                        <a
+                            href="/catalog"
+                            class="btn"
+                            style="
+                                background-color: #ff6b6b;
+                                color: white;
+                                margin-top: 10px;
+                            "
+                            >Все категории</a
+                        >
+                    </div>
+
+                    <!-- КОРЗИНА -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3 class="feature-title">Корзина</h3>
+                        <p class="feature-text">
+                            Быстрое оформление заказа и удобная оплата
+                        </p>
+                        <div class="cart-preview">
+                            <div id="cart-empty">
+                                <i
+                                    class="fas fa-shopping-basket"
+                                    style="
+                                        font-size: 36px;
+                                        color: #ccc;
+                                        margin-bottom: 10px;
+                                    "
+                                ></i>
+                                <p>Ваша корзина пуста</p>
+                            </div>
+                            <div id="cart-items" style="display: none">
+                                <!-- Товары будут здесь -->
+                            </div>
+                        </div>
+                        <a
+                            href="/cart"
+                            class="btn"
+                            style="
+                                background-color: #4ecdc4;
+                                color: white;
+                                margin-top: 10px;
+                            "
+                            >Перейти в корзину</a
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПОПУЛЯРНЫЕ ТОВАРЫ -->
+        <section class="features" style="background-color: #f0f0f0">
+            <div class="container">
+                <h2
+                    style="
+                        text-align: center;
+                        font-size: 36px;
+                        margin-bottom: 40px;
+                        color: #333;
+                    "
+                >
+                    Популярные товары
+                </h2>
+                <div class="features-grid" id="popular-products">
+                    <!-- Товары будут загружены через JavaScript -->
+                    <div style="text-align: center; grid-column: 1 / -1">
+                        <p>Загрузка товаров...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ФОРМА ЗАГРУЗКИ БАННЕРА (ДЛЯ АДМИНА) -->
+        <section class="features" id="admin-section" style="display: none">
+            <div class="container">
+                <h3 style="color: #333; margin-bottom: 20px">
+                    Загрузка баннера
+                </h3>
+                <div
+                    style="
+                        background: white;
+                        padding: 20px;
+                        border-radius: 10px;
+                    "
+                >
+                    <input
+                        type="file"
+                        id="banner-file"
+                        accept="image/*"
+                        style="margin-bottom: 15px"
+                    />
+                    <button
+                        onclick="uploadBanner()"
+                        class="btn"
+                        style="background-color: #ff6b6b; color: white"
+                    >
+                        Загрузить баннер
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПОДВАЛ -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Магазин Смешариков</h3>
+                        <p>
+                            Лучший мерч с любимыми персонажами для детей и
+                            взрослых!
+                        </p>
+                        <div style="display: flex; gap: 15px; margin-top: 15px">
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-vk"></i
+                            ></a>
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-telegram"></i
+                            ></a>
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-instagram"></i
+                            ></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>Категории</h3>
+                        <ul>
+                            <li><a href="/category/t-shirts">Футболки</a></li>
+                            <li>
+                                <a href="/category/plush-toys"
+                                    >Мягкие игрушки</a
+                                >
+                            </li>
+                            <li><a href="/category/keychains">Брелки</a></li>
+                            <li><a href="/category/books">Книги</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>Помощь</h3>
+                        <ul>
+                            <li><a href="/faq">Частые вопросы</a></li>
+                            <li><a href="/delivery">Доставка и оплата</a></li>
+                            <li><a href="/returns">Возврат</a></li>
+                            <li><a href="/contacts">Контакты</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Магазин Смешариков. Все права защищены.</p>
+                    <p>
+                        Это учебный проект, не является коммерческим магазином.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // ПРОСТОЙ JavaScript ДЛЯ ГЛАВНОЙ СТРАНИЦЫ
+
+            // Загрузка популярных товаров
+            async function loadProducts() {
+                try {
+                    const response = await fetch("/api/products");
+                    const data = await response.json();
+
+                    if (data.products && data.products.length > 0) {
+                        displayProducts(data.products.slice(0, 4));
+                    }
+                } catch (error) {
+                    console.error("Ошибка загрузки товаров:", error);
+                    document.getElementById("popular-products").innerHTML =
+                        '<div style="text-align: center; grid-column: 1 / -1; color: red;">Не удалось загрузить товары</div>';
+                }
+            }
+
+            // Отображение товаров
+            function displayProducts(products) {
+                const container = document.getElementById("popular-products");
+
+                const productsHTML = products
+                    .map(
+                        (product) => `
+                <div class="feature-card">
+                    <div style="height: 150px; background-color: #f0f0f0; border-radius: 10px; margin-bottom: 15px;
+                                 display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-image" style="font-size: 48px; color: #ccc;"></i>
+                    </div>
+                    <h3>${product.name}</h3>
+                    <p style="color: #ff6b6b; font-size: 20px; font-weight: bold; margin: 10px 0;">
+                        ${product.price} ₽
+                    </p>
+                    <p style="color: #666; margin-bottom: 15px;">${product.category}</p>
+                    <button onclick="addToCart(${product.id})"
+                            style="background-color: #ff6b6b; color: white; border: none;
+                                   padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                        В корзину
+                    </button>
+                </div>
+            `,
+                    )
+                    .join("");
+
+                container.innerHTML = productsHTML;
+            }
+
+            // Добавление в корзину
+            function addToCart(productId) {
+                alert(`Товар ${productId} добавлен в корзину!`);
+
+                // Обновляем счетчик корзины
+                const cartCount = document.getElementById("cart-count");
+                let count = parseInt(cartCount.textContent) || 0;
+                cartCount.textContent = count + 1;
+            }
+
+            // Загрузка баннера (для админа)
+            function uploadBanner() {
+                const fileInput = document.getElementById("banner-file");
+                if (fileInput.files.length === 0) {
+                    alert("Выберите файл для загрузки");
+                    return;
+                }
+
+                alert(
+                    "Баннер загружен! (в реальном проекте здесь была бы загрузка на сервер)",
+                );
+            }
+
+            // Проверяем, админ ли пользователь
+            function checkIfAdmin() {
+                // В реальном проекте проверяем через API
+                const isAdmin = false; // Заглушка
+                if (isAdmin) {
+                    document.getElementById("admin-section").style.display =
+                        "block";
+                }
+            }
+
+            // Загружаем товары при загрузке страницы
+            document.addEventListener("DOMContentLoaded", function () {
+                loadProducts();
+                checkIfAdmin();
+            });
+        </script>
+    </body>
+</html>

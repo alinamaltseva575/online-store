@@ -1,0 +1,52 @@
+# Игнорируем скомпилированные файлы
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Игнорируем бинарные файлы
+*.out
+*.app
+
+# Игнорируем файлы IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Игнорируем кэш Go
+go-build/
+__debug_bin
+
+# Игнорируем зависимости
+vendor/
+
+# Игнорируем логи
+*.log
+
+# Игнорируем файлы базы данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Игнорируем временные файлы
+tmp/
+temp/
+
+# Игнорируем загруженные изображения
+static/uploads/
+!static/uploads/.gitkeep
+
+# Игнорируем .env файлы с секретами
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Игнорируем папку node_modules (если будет фронтенд)
+node_modules/
+
+# Игнорируем папку dist
+dist/

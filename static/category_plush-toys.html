@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Мягкие игрушки Смешариков | Магазин Смешариков</title>
+        <style>
+            /* ОСНОВНЫЕ СТИЛИ */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                background-color: #f9f9f9;
+                color: #333;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            /* ШАПКА (такая же как на главной) */
+            header {
+                background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+                color: white;
+                padding: 1rem 0;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .header-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 24px;
+                font-weight: bold;
+            }
+
+            .logo i {
+                margin-right: 10px;
+            }
+
+            nav ul {
+                display: flex;
+                list-style: none;
+                gap: 20px;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            nav a:hover {
+                text-decoration: underline;
+            }
+
+            /* ЗАГОЛОВОК КАТЕГОРИИ */
+            .category-header {
+                background: linear-gradient(135deg, #ffd166, #ffb347);
+                padding: 40px 0;
+                text-align: center;
+                margin-bottom: 40px;
+            }
+
+            .category-header h1 {
+                font-size: 36px;
+                color: #333;
+                margin-bottom: 10px;
+            }
+
+            .category-header p {
+                font-size: 18px;
+                color: #666;
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            /* ХЛЕБНЫЕ КРОШКИ */
+            .breadcrumbs {
+                padding: 15px 0;
+                background-color: white;
+                border-bottom: 1px solid #eee;
+                margin-bottom: 30px;
+            }
+
+            .breadcrumbs a {
+                color: #4ecdc4;
+                text-decoration: none;
+            }
+
+            .breadcrumbs a:hover {
+                text-decoration: underline;
+            }
+
+            .breadcrumbs span {
+                color: #666;
+            }
+
+            /* КОНТЕНТ КАТЕГОРИИ */
+            .category-content {
+                display: grid;
+                grid-template-columns: 250px 1fr;
+                gap: 30px;
+                margin-bottom: 50px;
+            }
+
+            @media (max-width: 768px) {
+                .category-content {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* САЙДБАР ФИЛЬТРОВ */
+            .sidebar {
+                background: white;
+                padding: 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                height: fit-content;
+            }
+
+            .sidebar h3 {
+                color: #ff6b6b;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #eee;
+            }
+
+            .filter-group {
+                margin-bottom: 25px;
+            }
+
+            .filter-group label {
+                display: block;
+                margin-bottom: 10px;
+                font-weight: bold;
+                color: #555;
+            }
+
+            .price-range {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+
+            .price-range input {
+                width: 100%;
+                padding: 8px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+            }
+
+            .filter-option {
+                display: flex;
+                align-items: center;
+                margin-bottom: 8px;
+            }
+
+            .filter-option input {
+                margin-right: 10px;
+            }
+
+            .filter-btn {
+                width: 100%;
+                padding: 12px;
+                background: #4ecdc4;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: background 0.3s;
+            }
+
+            .filter-btn:hover {
+                background: #3db4ac;
+            }
+
+            .reset-btn {
+                width: 100%;
+                padding: 10px;
+                background: #f0f0f0;
+                color: #666;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                margin-top: 10px;
+            }
+
+            .reset-btn:hover {
+                background: #e0e0e0;
+            }
+
+            /* ГРИД ТОВАРОВ */
+            .products-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 30px;
+            }
+
+            @media (max-width: 768px) {
+                .products-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width: 480px) {
+                .products-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* КАРТОЧКА ТОВАРА */
+            .product-card {
+                background: white;
+                border-radius: 10px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease;
+            }
+
+            .product-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .product-image {
+                height: 200px;
+                background-color: #f0f0f0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+            }
+
+            .product-image img {
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+            }
+
+            .product-badge {
+                position: absolute;
+                top: 10px;
+                left: 10px;
+                background: #ff6b6b;
+                color: white;
+                padding: 5px 10px;
+                border-radius: 3px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+
+            .product-info {
+                padding: 20px;
+            }
+
+            .product-title {
+                font-size: 16px;
+                font-weight: bold;
+                margin-bottom: 10px;
+                height: 40px;
+                overflow: hidden;
+            }
+
+            .product-price {
+                color: #ff6b6b;
+                font-size: 20px;
+                font-weight: bold;
+                margin-bottom: 15px;
+            }
+
+            .product-price .old-price {
+                color: #999;
+                text-decoration: line-through;
+                font-size: 14px;
+                margin-left: 10px;
+            }
+
+            .product-rating {
+                display: flex;
+                align-items: center;
+                margin-bottom: 15px;
+            }
+
+            .rating-stars {
+                color: #ffd166;
+                margin-right: 10px;
+            }
+
+            .rating-count {
+                color: #666;
+                font-size: 14px;
+            }
+
+            .product-actions {
+                display: flex;
+                gap: 10px;
+            }
+
+            .add-to-cart-btn {
+                flex: 1;
+                padding: 10px;
+                background: #ff6b6b;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: background 0.3s;
+            }
+
+            .add-to-cart-btn:hover {
+                background: #ff4757;
+            }
+
+            .favorite-btn {
+                padding: 10px;
+                background: #f0f0f0;
+                color: #666;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: background 0.3s;
+            }
+
+            .favorite-btn:hover {
+                background: #ffd166;
+                color: #333;
+            }
+
+            /* ПАГИНАЦИЯ */
+            .pagination {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                margin-top: 40px;
+                padding-top: 20px;
+                border-top: 1px solid #eee;
+            }
+
+            .page-btn {
+                padding: 8px 15px;
+                border: 1px solid #ddd;
+                background: white;
+                color: #333;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+            .page-btn:hover {
+                background: #4ecdc4;
+                color: white;
+                border-color: #4ecdc4;
+            }
+
+            .page-btn.active {
+                background: #ff6b6b;
+                color: white;
+                border-color: #ff6b6b;
+            }
+
+            .page-btn.disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            /* ПОДВАЛ (такой же как на главной) */
+            footer {
+                background-color: #333;
+                color: white;
+                padding: 40px 0;
+                margin-top: 60px;
+            }
+
+            .footer-content {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 40px;
+                margin-bottom: 40px;
+            }
+
+            @media (max-width: 768px) {
+                .footer-content {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            .footer-section h3 {
+                color: #ff6b6b;
+                margin-bottom: 20px;
+            }
+
+            .footer-section ul {
+                list-style: none;
+            }
+
+            .footer-section a {
+                color: #ccc;
+                text-decoration: none;
+            }
+
+            .footer-section a:hover {
+                color: #ff6b6b;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                padding-top: 20px;
+                border-top: 1px solid #444;
+                color: #aaa;
+            }
+        </style>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <!-- ШАПКА -->
+        <header>
+            <div class="container">
+                <div class="header-top">
+                    <div class="logo">
+                        <i class="fas fa-store-alt"></i>
+                        Смешарики Маркет
+                    </div>
+                    <nav>
+                        <ul>
+                            <li><a href="/">Главная</a></li>
+                            <li><a href="/catalog">Каталог</a></li>
+                            <li>
+                                <a href="/admin">Админка</a>
+                            </li>
+
+                            <li>
+                                <a href="/cart">Корзина</a>
+                            </li>
+                            <li><a href="/login">Войти</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- ХЛЕБНЫЕ КРОШКИ -->
+        <div class="breadcrumbs">
+            <div class="container">
+                <a href="/">Главная</a> &gt; <a href="/catalog">Каталог</a> &gt;
+                <span>Мягкие игрушки</span>
+            </div>
+        </div>
+
+        <!-- ЗАГОЛОВОК КАТЕГОРИИ -->
+        <section class="category-header">
+            <div class="container">
+                <h1><i class="fas fa-paw"></i> Мягкие игрушки Смешариков</h1>
+                <p>
+                    Плюшевые друзья для детей и взрослых. Высокое качество,
+                    безопасные материалы, официальная лицензия
+                </p>
+            </div>
+        </section>
+
+        <!-- КОНТЕНТ КАТЕГОРИИ -->
+        <div class="container">
+            <div class="category-content">
+                <!-- САЙДБАР ФИЛЬТРОВ -->
+                <aside class="sidebar">
+                    <h3><i class="fas fa-filter"></i> Фильтры</h3>
+
+                    <!-- ФИЛЬТР ПО ЦЕНЕ -->
+                    <div class="filter-group">
+                        <label>Цена, ₽</label>
+                        <div class="price-range">
+                            <input
+                                type="number"
+                                id="min-price"
+                                placeholder="от 0"
+                                min="0"
+                                value="0"
+                            />
+                            <input
+                                type="number"
+                                id="max-price"
+                                placeholder="до 5000"
+                                min="0"
+                                value="5000"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- ФИЛЬТР ПО ПЕРСОНАЖАМ -->
+                    <div class="filter-group">
+                        <label>Персонажи</label>
+                        <div class="filter-option">
+                            <input type="checkbox" id="krosh" value="Крош" />
+                            <label for="krosh">Крош</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="nyusha" value="Нюша" />
+                            <label for="nyusha">Нюша</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="barash" value="Бараш" />
+                            <label for="barash">Бараш</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="pin" value="Пин" />
+                            <label for="pin">Пин</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="losyash" value="Лосяш" />
+                            <label for="losyash">Лосяш</label>
+                        </div>
+                    </div>
+
+                    <!-- ФИЛЬТР ПО РАЗМЕРУ -->
+                    <div class="filter-group">
+                        <label>Размер</label>
+                        <div class="filter-option">
+                            <input
+                                type="checkbox"
+                                id="size-small"
+                                value="Маленький"
+                            />
+                            <label for="size-small">Маленький (15-20 см)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input
+                                type="checkbox"
+                                id="size-medium"
+                                value="Средний"
+                            />
+                            <label for="size-medium">Средний (25-35 см)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input
+                                type="checkbox"
+                                id="size-large"
+                                value="Большой"
+                            />
+                            <label for="size-large">Большой (40-50 см)</label>
+                        </div>
+                    </div>
+
+                    <!-- ФИЛЬТР ПО НАЛИЧИЮ -->
+                    <div class="filter-group">
+                        <label>Наличие</label>
+                        <div class="filter-option">
+                            <input type="checkbox" id="in-stock" checked />
+                            <label for="in-stock">В наличии</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="new" />
+                            <label for="new">Новинки</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="sale" />
+                            <label for="sale">Распродажа</label>
+                        </div>
+                    </div>
+
+                    <button class="filter-btn" onclick="applyFilters()">
+                        <i class="fas fa-check"></i> Применить фильтры
+                    </button>
+                    <button class="reset-btn" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Сбросить все
+                    </button>
+                </aside>
+
+                <!-- ТОВАРЫ -->
+                <main>
+                    <!-- СОРТИРОВКА -->
+                    <div
+                        style="
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            margin-bottom: 20px;
+                            padding: 15px;
+                            background: white;
+                            border-radius: 10px;
+                        "
+                    >
+                        <div>
+                            <strong id="products-count">0</strong> товаров
+                        </div>
+                        <div>
+                            <select
+                                id="sort-by"
+                                onchange="sortProducts()"
+                                style="
+                                    padding: 8px 15px;
+                                    border: 1px solid #ddd;
+                                    border-radius: 5px;
+                                "
+                            >
+                                <option value="popular">По популярности</option>
+                                <option value="price-asc">
+                                    Сначала дешевые
+                                </option>
+                                <option value="price-desc">
+                                    Сначала дорогие
+                                </option>
+                                <option value="new">Новинки</option>
+                                <option value="rating">По рейтингу</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- ГРИД ТОВАРОВ -->
+                    <div class="products-grid" id="products-container">
+                        <!-- Товары будут загружены через JavaScript -->
+                        <div
+                            style="
+                                grid-column: 1 / -1;
+                                text-align: center;
+                                padding: 40px;
+                            "
+                        >
+                            <i
+                                class="fas fa-spinner fa-spin"
+                                style="
+                                    font-size: 48px;
+                                    color: #4ecdc4;
+                                    margin-bottom: 20px;
+                                "
+                            ></i>
+                            <p>Загружаем мягкие игрушки...</p>
+                        </div>
+                    </div>
+
+                    <!-- ПАГИНАЦИЯ -->
+                    <div class="pagination" id="pagination">
+                        <!-- Пагинация будет генерироваться через JavaScript -->
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- ПОДВАЛ -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Магазин Смешариков</h3>
+                        <p>
+                            Лучший мерч с любимыми персонажами для детей и
+                            взрослых!
+                        </p>
+                        <div style="display: flex; gap: 15px; margin-top: 15px">
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-vk"></i
+                            ></a>
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-telegram"></i
+                            ></a>
+                            <a href="#" style="color: white; font-size: 20px"
+                                ><i class="fab fa-instagram"></i
+                            ></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>Категории</h3>
+                        <ul>
+                            <li><a href="/category/t-shirts">Футболки</a></li>
+                            <li>
+                                <a href="/category/plush-toys"
+                                    >Мягкие игрушки</a
+                                >
+                            </li>
+                            <li><a href="/category/keychains">Брелки</a></li>
+                            <li><a href="/category/books">Книги</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h3>Помощь</h3>
+                        <ul>
+                            <li><a href="/faq">Частые вопросы</a></li>
+                            <li><a href="/delivery">Доставка и оплата</a></li>
+                            <li><a href="/returns">Возврат</a></li>
+                            <li><a href="/contacts">Контакты</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Магазин Смешариков. Все права защищены.</p>
+                    <p>
+                        Это учебный проект, не является коммерческим магазином.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // ДАННЫЕ МЯГКИХ ИГРУШЕК
+            const plushToys = [
+                {
+                    id: 1,
+                    name: "Мягкая игрушка Крош",
+                    price: 1499,
+                    oldPrice: 1999,
+                    image: "/static/images/krosh-plush.jpg",
+                    character: "Крош",
+                    size: "Средний",
+                    rating: 4.8,
+                    reviews: 42,
+                    inStock: true,
+                    isNew: true,
+                    isSale: false,
+                },
+                {
+                    id: 2,
+                    name: "Плюшевая Нюша с бантиком",
+                    price: 1299,
+                    oldPrice: null,
+                    image: "/static/images/nyusha-plush.jpg",
+                    character: "Нюша",
+                    size: "Средний",
+                    rating: 4.9,
+                    reviews: 38,
+                    inStock: true,
+                    isNew: false,
+                    isSale: false,
+                },
+                {
+                    id: 3,
+                    name: "Большой Бараш для обнимашек",
+                    price: 2499,
+                    oldPrice: 2999,
+                    image: "/static/images/barash-plush.jpg",
+                    character: "Бараш",
+                    size: "Большой",
+                    rating: 4.7,
+                    reviews: 25,
+                    inStock: true,
+                    isNew: false,
+                    isSale: true,
+                },
+                {
+                    id: 4,
+                    name: "Пин-гений в очках",
+                    price: 1599,
+                    oldPrice: null,
+                    image: "/static/images/pin-plush.jpg",
+                    character: "Пин",
+                    size: "Средний",
+                    rating: 4.6,
+                    reviews: 19,
+                    inStock: true,
+                    isNew: true,
+                    isSale: false,
+                },
+                {
+                    id: 5,
+                    name: "Лосяш-ученый",
+                    price: 1399,
+                    oldPrice: 1699,
+                    image: "/static/images/losyash-plush.jpg",
+                    character: "Лосяш",
+                    size: "Средний",
+                    rating: 4.5,
+                    reviews: 31,
+                    inStock: true,
+                    isNew: false,
+                    isSale: true,
+                },
+                {
+                    id: 6,
+                    name: "Кар-Карыч в цилиндре",
+                    price: 1699,
+                    oldPrice: null,
+                    image: "/static/images/karych-plush.jpg",
+                    character: "Кар-Карыч",
+                    size: "Средний",
+                    rating: 4.4,
+                    reviews: 17,
+                    inStock: false,
+                    isNew: false,
+                    isSale: false,
+                },
+                {
+                    id: 7,
+                    name: "Ежик-романтик",
+                    price: 1199,
+                    oldPrice: null,
+                    image: "/static/images/ezhik-plush.jpg",
+                    character: "Ёжик",
+                    size: "Маленький",
+                    rating: 4.8,
+                    reviews: 28,
+                    inStock: true,
+                    isNew: false,
+                    isSale: false,
+                },
+                {
+                    id: 8,
+                    name: "Совунья в колпаке",
+                    price: 1399,
+                    oldPrice: 1599,
+                    image: "/static/images/sovunya-plush.jpg",
+                    character: "Совунья",
+                    size: "Средний",
+                    rating: 4.3,
+                    reviews: 14,
+                    inStock: true,
+                    isNew: false,
+                    isSale: true,
+                },
+                {
+                    id: 9,
+                    name: "Набор маленьких Смешариков (3 шт)",
+                    price: 2799,
+                    oldPrice: 3299,
+                    image: "/static/images/set-plush.jpg",
+                    character: "Набор",
+                    size: "Маленький",
+                    rating: 4.9,
+                    reviews: 46,
+                    inStock: true,
+                    isNew: false,
+                    isSale: true,
+                },
+                {
+                    id: 10,
+                    name: "Крош гигантский (60 см)",
+                    price: 3899,
+                    oldPrice: 4499,
+                    image: "/static/images/krosh-big.jpg",
+                    character: "Крош",
+                    size: "Большой",
+                    rating: 5.0,
+                    reviews: 12,
+                    inStock: true,
+                    isNew: true,
+                    isSale: true,
+                },
+            ];
+
+            // ТЕКУЩИЕ ФИЛЬТРЫ
+            let currentFilters = {
+                minPrice: 0,
+                maxPrice: 5000,
+                characters: [],
+                sizes: [],
+                inStock: true,
+                new: false,
+                sale: false,
+            };
+
+            // ПАГИНАЦИЯ
+            let currentPage = 1;
+            const productsPerPage = 6;
+
+            // ДОБАВЛЕНИЕ В КОРЗИНУ
+            function addToCart(productId) {
+                const product = plushToys.find((p) => p.id === productId);
+                if (!product) return;
+
+                // Обновляем счетчик корзины
+                const cartCount = document.getElementById("cart-count");
+                let count = parseInt(cartCount.textContent) || 0;
+                cartCount.textContent = count + 1;
+
+                // Показываем уведомление
+                alert(
+                    `"${product.name}" добавлен в корзину за ${product.price}₽!`,
+                );
+
+                // Сохраняем в localStorage
+                let cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const existingItem = cart.find((item) => item.id === productId);
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: 1,
+                    });
+                }
+
+                localStorage.setItem("cart", JSON.stringify(cart));
+            }
+
+            // ДОБАВЛЕНИЕ В ИЗБРАННОЕ
+            function addToFavorites(productId) {
+                const product = plushToys.find((p) => p.id === productId);
+                if (!product) return;
+
+                // Сохраняем в localStorage
+                let favorites =
+                    JSON.parse(localStorage.getItem("favorites")) || [];
+                if (!favorites.includes(productId)) {
+                    favorites.push(productId);
+                    localStorage.setItem(
+                        "favorites",
+                        JSON.stringify(favorites),
+                    );
+                    alert(`"${product.name}" добавлен в избранное!`);
+                } else {
+                    alert(`"${product.name}" уже в избранном!`);
+                }
+            }
+
+            // ФОРМИРОВАНИЕ ЗВЕЗДОЧЕК РЕЙТИНГА
+            function getRatingStars(rating) {
+                let stars = "";
+                const fullStars = Math.floor(rating);
+                const hasHalfStar = rating % 1 >= 0.5;
+
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= fullStars) {
+                        stars += '<i class="fas fa-star"></i>';
+                    } else if (i === fullStars + 1 && hasHalfStar) {
+                        stars += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        stars += '<i class="far fa-star"></i>';
+                    }
+                }
+                return stars;
+            }
+
+            // ОТОБРАЖЕНИЕ ТОВАРОВ
+            function displayProducts(products) {
+                const container = document.getElementById("products-container");
+                const startIndex = (currentPage - 1) * productsPerPage;
+                const endIndex = startIndex + productsPerPage;
+                const productsToShow = products.slice(startIndex, endIndex);
+
+                if (productsToShow.length === 0) {
+                    container.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 60px;">
+                            <i class="fas fa-search" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                            <h3>Товары не найдены</h3>
+                            <p>Попробуйте изменить параметры фильтрации</p>
+                            <button onclick="resetFilters()" style="
+                                margin-top: 20px;
+                                padding: 10px 20px;
+                                background: #4ecdc4;
+                                color: white;
+                                border: none;
+                                border-radius: 5px;
+                                cursor: pointer;
+                            ">
+                                Сбросить фильтры
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const productsHTML = productsToShow
+                    .map(
+                        (product) => `
+                    <div class="product-card">
+                        <div class="product-image">
+                            ${product.isNew ? '<span class="product-badge">NEW</span>' : ""}
+                            ${product.isSale ? '<span class="product-badge" style="background: #ff4757;">SALE</span>' : ""}
+                            ${!product.inStock ? '<span class="product-badge" style="background: #666;">Нет в наличии</span>' : ""}
+                            <img src="${product.image}" alt="${product.name}"
+                                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\'><rect width=\'100%\' height=\'100%\' fill=\'%23f0f0f0\'/><text x=\'50%\' y=\'50%\' font-family=\'Arial\' font-size=\'24\' fill=\'%23999\' text-anchor=\'middle\' dy=\'.3em\'>${product.character}</text></svg>'">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">${product.name}</div>
+                            <div class="product-price">
+                                ${product.price} ₽
+                                ${product.oldPrice ? `<span class="old-price">${product.oldPrice} ₽</span>` : ""}
+                            </div>
+                            <div class="product-rating">
+                                <div class="rating-stars">${getRatingStars(product.rating)}</div>
+                                <div class="rating-count">${product.rating} (${product.reviews})</div>
+                            </div>
+                            <div style="font-size: 14px; color: #666; margin-bottom: 15px;">
+                                <i class="fas fa-user"></i> ${product.character} •
+                                <i class="fas fa-ruler"></i> ${product.size}
+                            </div>
+                            <div class="product-actions">
+                                <button class="add-to-cart-btn"
+                                        onclick="addToCart(${product.id})"
+                                        ${!product.inStock ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ""}>
+                                    <i class="fas fa-cart-plus"></i> ${!product.inStock ? "Нет в наличии" : "В корзину"}
+                                </button>
+                                <button class="favorite-btn" onclick="addToFavorites(${product.id})">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                    )
+                    .join("");
+
+                container.innerHTML = productsHTML;
+
+                // Обновляем счетчик товаров
+                document.getElementById("products-count").textContent =
+                    products.length;
+
+                // Обновляем пагинацию
+                updatePagination(Math.ceil(products.length / productsPerPage));
+            }
+
+            // ОБНОВЛЕНИЕ ПАГИНАЦИИ
+            function updatePagination(totalPages) {
+                const pagination = document.getElementById("pagination");
+                if (totalPages <= 1) {
+                    pagination.innerHTML = "";
+                    return;
+                }
+
+                let paginationHTML = "";
+
+                // Кнопка "Назад"
+                paginationHTML += `
+                    <button class="page-btn ${currentPage === 1 ? "disabled" : ""}"
+                            onclick="changePage(${currentPage - 1})"
+                            ${currentPage === 1 ? "disabled" : ""}>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                `;
+
+                // Номера страниц
+                for (let i = 1; i <= totalPages; i++) {
+                    if (
+                        i === 1 ||
+                        i === totalPages ||
+                        (i >= currentPage - 1 && i <= currentPage + 1)
+                    ) {
+                        paginationHTML += `
+                            <button class="page-btn ${i === currentPage ? "active" : ""}"
+                                    onclick="changePage(${i})">
+                                ${i}
+                            </button>
+                        `;
+                    } else if (i === currentPage - 2 || i === currentPage + 2) {
+                        paginationHTML += `<span>...</span>`;
+                    }
+                }
+
+                // Кнопка "Вперед"
+                paginationHTML += `
+                    <button class="page-btn ${currentPage === totalPages ? "disabled" : ""}"
+                            onclick="changePage(${currentPage + 1})"
+                            ${currentPage === totalPages ? "disabled" : ""}>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                `;
+
+                pagination.innerHTML = paginationHTML;
+            }
+
+            // ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
+            function changePage(page) {
+                currentPage = page;
+                const filteredProducts = filterProducts();
+                displayProducts(filteredProducts);
+
+                // Прокрутка к началу товаров
+                document.querySelector(".products-grid").scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+            }
+
+            // ПРИМЕНЕНИЕ ФИЛЬТРОВ
+            function applyFilters() {
+                // Собираем значения фильтров
+                currentFilters.minPrice =
+                    parseInt(document.getElementById("min-price").value) || 0;
+                currentFilters.maxPrice =
+                    parseInt(document.getElementById("max-price").value) ||
+                    99999;
+
+                currentFilters.characters = [];
+                if (document.getElementById("krosh").checked)
+                    currentFilters.characters.push("Крош");
+                if (document.getElementById("nyusha").checked)
+                    currentFilters.characters.push("Нюша");
+                if (document.getElementById("barash").checked)
+                    currentFilters.characters.push("Бараш");
+                if (document.getElementById("pin").checked)
+                    currentFilters.characters.push("Пин");
+                if (document.getElementById("losyash").checked)
+                    currentFilters.characters.push("Лосяш");
+
+                currentFilters.sizes = [];
+                if (document.getElementById("size-small").checked)
+                    currentFilters.sizes.push("Маленький");
+                if (document.getElementById("size-medium").checked)
+                    currentFilters.sizes.push("Средний");
+                if (document.getElementById("size-large").checked)
+                    currentFilters.sizes.push("Большой");
+
+                currentFilters.inStock =
+                    document.getElementById("in-stock").checked;
+                currentFilters.new = document.getElementById("new").checked;
+                currentFilters.sale = document.getElementById("sale").checked;
+
+                // Сбрасываем на первую страницу
+                currentPage = 1;
+
+                // Применяем фильтры
+                const filteredProducts = filterProducts();
+                displayProducts(filteredProducts);
+            }
+
+            // ФИЛЬТРАЦИЯ ТОВАРОВ
+            function filterProducts() {
+                let filtered = plushToys;
+
+                // Фильтр по цене
+                filtered = filtered.filter(
+                    (product) =>
+                        product.price >= currentFilters.minPrice &&
+                        product.price <= currentFilters.maxPrice,
+                );
+
+                // Фильтр по персонажам
+                if (currentFilters.characters.length > 0) {
+                    filtered = filtered.filter((product) =>
+                        currentFilters.characters.includes(product.character),
+                    );
+                }
+
+                // Фильтр по размеру
+                if (currentFilters.sizes.length > 0) {
+                    filtered = filtered.filter((product) =>
+                        currentFilters.sizes.includes(product.size),
+                    );
+                }
+
+                // Фильтр по наличию
+                if (currentFilters.inStock) {
+                    filtered = filtered.filter((product) => product.inStock);
+                }
+
+                // Фильтр по новинкам
+                if (currentFilters.new) {
+                    filtered = filtered.filter((product) => product.isNew);
+                }
+
+                // Фильтр по распродаже
+                if (currentFilters.sale) {
+                    filtered = filtered.filter((product) => product.isSale);
+                }
+
+                return filtered;
+            }
+
+            // СБРОС ФИЛЬТРОВ
+            function resetFilters() {
+                // Сбрасываем значения полей
+                document.getElementById("min-price").value = 0;
+                document.getElementById("max-price").value = 5000;
+
+                // Сбрасываем чекбоксы персонажей
+                ["krosh", "nyusha", "barash", "pin", "losyash"].forEach(
+                    (id) => {
+                        document.getElementById(id).checked = false;
+                    },
+                );
+
+                // Сбрасываем чекбоксы размеров
+                ["size-small", "size-medium", "size-large"].forEach((id) => {
+                    document.getElementById(id).checked = false;
+                });
+
+                // Сбрасываем остальные чекбоксы
+                document.getElementById("in-stock").checked = true;
+                document.getElementById("new").checked = false;
+                document.getElementById("sale").checked = false;
+
+                // Сбрасываем сортировку
+                document.getElementById("sort-by").value = "popular";
+
+                // Сбрасываем фильтры
+                currentFilters = {
+                    minPrice: 0,
+                    maxPrice: 5000,
+                    characters: [],
+                    sizes: [],
+                    inStock: true,
+                    new: false,
+                    sale: false,
+                };
+
+                currentPage = 1;
+
+                // Отображаем все товары
+                const filteredProducts = filterProducts();
+                displayProducts(filteredProducts);
+            }
+
+            // СОРТИРОВКА ТОВАРОВ
+            function sortProducts() {
+                const sortBy = document.getElementById("sort-by").value;
+                let sortedProducts = [...filterProducts()];
+
+                switch (sortBy) {
+                    case "price-asc":
+                        sortedProducts.sort((a, b) => a.price - b.price);
+                        break;
+                    case "price-desc":
+                        sortedProducts.sort((a, b) => b.price - a.price);
+                        break;
+                    case "new":
+                        sortedProducts.sort(
+                            (a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0),
+                        );
+                        break;
+                    case "rating":
+                        sortedProducts.sort((a, b) => b.rating - a.rating);
+                        break;
+                    case "popular":
+                    default:
+                        sortedProducts.sort((a, b) => b.reviews - a.reviews);
+                }
+
+                displayProducts(sortedProducts);
+            }
+
+            // ЗАГРУЗКА СЧЕТЧИКА КОРЗИНЫ
+            function loadCartCount() {
+                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const totalItems = cart.reduce(
+                    (sum, item) => sum + item.quantity,
+                    0,
+                );
+                document.getElementById("cart-count").textContent = totalItems;
+            }
+
+            // ЗАГРУЗКА ПРИ ОТКРЫТИИ СТРАНИЦЫ
+            document.addEventListener("DOMContentLoaded", function () {
+                // Загружаем счетчик корзины
+                loadCartCount();
+
+                // Загружаем начальные товары
+                const filteredProducts = filterProducts();
+                displayProducts(filteredProducts);
+
+                // Загружаем избранное из localStorage
+                const favorites =
+                    JSON.parse(localStorage.getItem("favorites")) || [];
+                favorites.forEach((productId) => {
+                    const checkbox = document.querySelector(
+                        `input[value="${plushToys.find((p) => p.id === productId)?.character}"]`,
+                    );
+                    if (checkbox) checkbox.checked = true;
+                });
+            });
+        </script>
+    </body>
+</html>

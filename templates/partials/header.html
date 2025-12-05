@@ -1,0 +1,57 @@
+<header class="header">
+    <div class="container">
+        <div class="header-top">
+            <div class="logo">
+                <a href="/">
+                    <i class="fas fa-store-alt"></i>
+                    <span class="logo-text"
+                        >Смеш<span class="logo-accent">а</span>рики Маркет</span
+                    >
+                </a>
+            </div>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li>
+                        <a href="/" class="nav-link active"
+                            ><i class="fas fa-home"></i> Главная</a
+                        >
+                    </li>
+                    <li>
+                        <a href="/catalog" class="nav-link"
+                            ><i class="fas fa-th-large"></i> Каталог</a
+                        >
+                    </li>
+                    <li>
+                        <a href="/about" class="nav-link"
+                            ><i class="fas fa-info-circle"></i> О нас</a
+                        >
+                    </li>
+                    <li>
+                        <a href="/contacts" class="nav-link"
+                            ><i class="fas fa-phone-alt"></i> Контакты</a
+                        >
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="/cart" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="user-menu">
+                    {% if .User %}
+                    <a href="/profile" class="user-link">
+                        <i class="fas fa-user-circle"></i>
+                        {{ .User.FirstName }}
+                    </a>
+                    {% else %}
+                    <a href="/login" class="btn btn-outline">Войти</a>
+                    <a href="/register" class="btn btn-primary">Регистрация</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

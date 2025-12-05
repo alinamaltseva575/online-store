@@ -1,0 +1,137 @@
+{{ define "content" }}
+
+<!-- Баннер -->
+<section class="banner">
+    <div class="container">
+        <div class="banner-content">
+            <h1 class="banner-title">Добро пожаловать в мир Смешариков!</h1>
+            <p class="banner-text">
+                Официальный мерч с любимыми персонажами для настоящих фанатов
+            </p>
+            <a href="/catalog" class="btn btn-primary btn-large"
+                >Смотреть каталог</a
+            >
+        </div>
+        <div class="banner-image">
+            <img
+                src="/static/images/banner-smeshariki.png"
+                alt="Смешарики"
+                id="banner-img"
+            />
+        </div>
+    </div>
+</section>
+
+<!-- Три контейнера -->
+<section class="features">
+    <div class="container">
+        <div class="features-grid">
+            <!-- Личный кабинет -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 class="feature-title">Личный кабинет</h3>
+                <p class="feature-text">
+                    Управляйте заказами, отслеживайте доставку и сохраняйте
+                    избранное
+                </p>
+                <div class="feature-actions">
+                    {% if .User %}
+                    <a href="/profile" class="btn btn-outline"
+                        >Перейти в кабинет</a
+                    >
+                    {% else %}
+                    <a href="/login" class="btn btn-outline">Войти</a>
+                    <a href="/register" class="btn btn-primary"
+                        >Зарегистрироваться</a
+                    >
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Категории товаров -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-th-large"></i>
+                </div>
+                <h3 class="feature-title">Категории товаров</h3>
+                <p class="feature-text">
+                    Огромный выбор товаров с вашими любимыми персонажами
+                </p>
+                <div class="category-list">
+                    <a href="/category/t-shirts" class="category-item">
+                        <i class="fas fa-tshirt"></i> Футболки
+                    </a>
+                    <a href="/category/plush-toys" class="category-item">
+                        <i class="fas fa-paw"></i> Игрушки
+                    </a>
+                    <a href="/category/keychains" class="category-item">
+                        <i class="fas fa-key"></i> Брелки
+                    </a>
+                    <a href="/category/books" class="category-item">
+                        <i class="fas fa-book"></i> Книги
+                    </a>
+                </div>
+                <a href="/catalog" class="btn btn-primary">Все категории</a>
+            </div>
+
+            <!-- Корзина -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3 class="feature-title">Корзина</h3>
+                <p class="feature-text">
+                    Быстрое оформление заказа и удобная оплата
+                </p>
+                <div class="cart-preview">
+                    <div class="cart-empty" id="cart-empty">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p>Ваша корзина пуста</p>
+                    </div>
+                    <div
+                        class="cart-items"
+                        id="cart-items"
+                        style="display: none"
+                    >
+                        <!-- Здесь будут товары из корзины -->
+                    </div>
+                </div>
+                <a href="/cart" class="btn btn-primary">Перейти в корзину</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Популярные товары -->
+<section class="popular-products">
+    <div class="container">
+        <h2 class="section-title">Популярные товары</h2>
+        <div class="products-grid" id="popular-products">
+            <!-- Товары будут загружены через JavaScript -->
+        </div>
+    </div>
+</section>
+
+<!-- Форма загрузки баннера (только для админа) -->
+{% if .User.IsAdmin %}
+<section class="admin-section">
+    <div class="container">
+        <h3>Загрузка баннера</h3>
+        <form id="banner-upload-form" class="upload-form">
+            <div class="form-group">
+                <label for="banner-file"
+                    >Выберите изображение для баннера:</label
+                >
+                <input type="file" id="banner-file" accept="image/*" />
+            </div>
+            <button type="submit" class="btn btn-primary">
+                Загрузить баннер
+            </button>
+        </form>
+    </div>
+</section>
+{% endif %} {{ end }} {{ define "scripts" }}
+<script src="/static/js/home.js"></script>
+{{ end }}
